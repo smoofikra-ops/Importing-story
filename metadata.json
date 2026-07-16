@@ -1,0 +1,8 @@
+{
+  "name": "شركة الشهيلي للاستيراد",
+  "description": "موقع شركة الشهيلي للاستيراد من الصين - دليلك الموثوق لتسهيل رحلة استيراد البضائع بضمان وأمان.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
