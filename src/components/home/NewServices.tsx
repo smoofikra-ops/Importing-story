@@ -1,44 +1,56 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Search, Handshake, CheckCircle, Plane, Package, ShoppingBag, Truck, MapPin, Layers, FileCheck } from 'lucide-react';
+import { PackageSearch, PlaneTakeoff } from 'lucide-react';
 
 export default function NewServices() {
-  const services = [
-    { icon: <ShoppingBag className="w-8 h-8" />, title: "توفير المنتجات", desc: "نبحث عن المنتجات المطلوبة ونقارن الخيارات حسب السعر والجودة والكمية." },
-    { icon: <Search className="w-8 h-8" />, title: "البحث عن الموردين", desc: "نبحث عن موردين ومصانع مناسبة ونراجع الخيارات المتاحة." },
-    { icon: <Handshake className="w-8 h-8" />, title: "التفاوض", desc: "نتفاوض على السعر والكمية ومدة التجهيز قبل اعتماد الطلب." },
-    { icon: <Package className="w-8 h-8" />, title: "شراء العينات", desc: "نساعدك في طلب عينة قبل شراء الكميات الكبيرة." },
-    { icon: <CheckCircle className="w-8 h-8" />, title: "فحص المنتجات", desc: "نتأكد من المنتج والتغليف والمواصفات حسب مستوى الفحص المتفق عليه." },
-    { icon: <Layers className="w-8 h-8" />, title: "تجميع الطلبات", desc: "نجمع منتجات من أكثر من مورد في شحنة واحدة متى كان ذلك ممكنًا." },
-    { icon: <Plane className="w-8 h-8" />, title: "الشحن الجوي", desc: "شحن سريع واقتصادي حسب نوع الطلب." },
-    { icon: <FileCheck className="w-8 h-8" />, title: "التخليص والتجهيز", desc: "نتولى إجراءات الشحنة ضمن نطاق الخدمة والعرض المعتمد." },
-    { icon: <MapPin className="w-8 h-8" />, title: "التوصيل", desc: "تصل الشحنة إلى مستودع الرياض أو إلى الوجهة النهائية حسب الاتفاق." }
-  ];
-
   return (
     <section id="services" className="py-24 relative z-10 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 text-foreground">كل اللي تحتاجه... <br className="md:hidden" />من طلب المنتج حتى وصوله</h2>
+          <h2 className="text-4xl font-bold mb-4 text-foreground">خدمات نمو تاجر</h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            منصة واحدة لتلبية احتياجات نمو تجارتك، سواء كنت تبحث عن منتج أو لديك منتجات جاهزة للشحن.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="group p-8 rounded-2xl glass-card flex flex-col items-start hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
-                {service.icon}
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-foreground">{service.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{service.desc}</p>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {/* Journey Two (Sourcing) */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="group p-10 rounded-3xl glass-card flex flex-col items-start border-2 border-transparent hover:border-accent/20 transition-all duration-300"
+          >
+            <div className="w-20 h-20 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-8 group-hover:scale-110 transition-transform">
+              <PackageSearch className="w-10 h-10" />
+            </div>
+            <h3 className="text-3xl font-bold mb-4 text-foreground">أبحث عن منتج</h3>
+            <p className="text-muted-foreground text-lg leading-relaxed mb-8 flex-1">
+              أرسل صورة المنتج أو رابطه وسنبحث عن أفضل الموردين ونرسل لك عرض سعر.
+            </p>
+            <a href="#calculator" className="inline-flex items-center justify-center w-full py-4 rounded-xl bg-accent text-white font-bold text-lg hover:bg-accent/90 transition-colors">
+              وفر لي منتج
+            </a>
+          </motion.div>
+
+          {/* Journey One (Shipping) */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="group p-10 rounded-3xl glass-card flex flex-col items-start border-2 border-transparent hover:border-accent/20 transition-all duration-300"
+          >
+            <div className="w-20 h-20 rounded-2xl bg-secondary/20 flex items-center justify-center text-foreground mb-8 group-hover:scale-110 transition-transform">
+              <PlaneTakeoff className="w-10 h-10" />
+            </div>
+            <h3 className="text-3xl font-bold mb-4 text-foreground">لدي منتجات جاهزة</h3>
+            <p className="text-muted-foreground text-lg leading-relaxed mb-8 flex-1">
+              إذا كانت منتجاتك جاهزة لدى المورد، أرسلها إلى مستودعنا وسنتولى الشحن والمتابعة حتى التسليم.
+            </p>
+            <a href="#calculator" className="inline-flex items-center justify-center w-full py-4 rounded-xl border-2 border-border text-foreground font-bold text-lg hover:border-foreground hover:bg-foreground hover:text-background transition-all">
+              اشحن منتجاتي
+            </a>
+          </motion.div>
         </div>
       </div>
     </section>

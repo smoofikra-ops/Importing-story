@@ -100,12 +100,14 @@ export default function Calculator() {
   const totalVolumetricWeight = cartons * ((length * width * height) / 6000);
   const chargeableWeight = Math.max(totalActualWeight, totalVolumetricWeight);
   const estimatedCost = chargeableWeight * (settings.pricePerKg || 65);
+  const MAX_AIR_CARGO_WEIGHT = 300;
+  const exceedsWeightLimit = chargeableWeight > MAX_AIR_CARGO_WEIGHT;
 
   const getWhatsAppLink = () => {
     let text = '';
     
     if (formData.path === 'ready') {
-      text = `السلام عليكم، أرغب بشحن منتجات جاهزة عن طريق شركة الشهيلي.
+      text = `السلام عليكم، أرغب بشحن منتجات جاهزة عن طريق منصة نمو تاجر.
 
 👤 *بيانات العميل*
 - الاسم: ${formData.name}
@@ -125,11 +127,11 @@ export default function Calculator() {
 
 ⚖️ *الأوزان والتكلفة التقريبية*
 - الوزن المعتمد: ${chargeableWeight.toFixed(2)} كجم
-- التكلفة التقديرية للشحن: ${estimatedCost.toFixed(2)} ريال سعودي
+${exceedsWeightLimit ? '- ملاحظة: الشحنة تتجاوز 300 كجم وسيتم مراجعتها لتقديم أفضل حل مناسب.' : `- التكلفة التقديرية للشحن: ${estimatedCost.toFixed(2)} ريال سعودي`}
 
 📝 *ملاحظات:* ${formData.notes}`;
     } else {
-      text = `السلام عليكم، أرغب في توفير منتجات وشحنها عن طريق شركة الشهيلي.
+      text = `السلام عليكم، أرغب في توفير منتجات عن طريق منصة نمو تاجر.
 
 👤 *بيانات العميل*
 - الاسم: ${formData.name}
@@ -242,14 +244,25 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                       </div>
 
                       <div className="bg-accent/10 border border-accent/20 rounded-2xl p-6 flex flex-col justify-center items-center text-center">
-                        <span className="text-foreground font-medium block mb-2">التكلفة التقديرية للشحن</span>
-                        <div className="flex items-baseline justify-center gap-2">
-                          <NumberCounter value={estimatedCost} />
-                          <span className="text-xl text-accent font-bold">ريال</span>
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
-                          التكلفة تقديرية ولا تشمل قيمة الشراء أو الفحص أو التوصيل الداخلي. السعر النهائي يوضح في عرض السعر.
-                        </p>
+                        {exceedsWeightLimit ? (
+                          <>
+                            <span className="text-foreground font-medium block mb-2">تجاوز الحد الأقصى للشحن الجوي السريع</span>
+                            <div className="flex items-center justify-center gap-2 mt-2">
+                              <span className="text-xl text-accent font-bold">سيقوم فريقنا بمراجعة طلبك وإرسال أفضل حل مناسب.</span>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <span className="text-foreground font-medium block mb-2">التكلفة التقديرية للشحن</span>
+                            <div className="flex items-baseline justify-center gap-2">
+                              <NumberCounter value={estimatedCost} />
+                              <span className="text-xl text-accent font-bold">ريال</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
+                              التكلفة تقديرية ولا تشمل قيمة الشراء أو الفحص أو التوصيل الداخلي. السعر النهائي يوضح في عرض السعر.
+                            </p>
+                          </>
+                        )}
                       </div>
                     </div>
                   ) : (

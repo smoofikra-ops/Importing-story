@@ -10,28 +10,60 @@ export default function Tracking() {
   const isAr = i18n.language === 'ar';
   const [trackingNumber, setTrackingNumber] = useState('');
   const [isSearching, setIsSearching] = useState(false);
-  const [result, setResult] = useState<null | 'found'>(null);
+  const [result, setResult] = useState<null | 'found' | 'error'>(null);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [trackingData, setTrackingData] = useState<any>(null);
 
-  const handleSearch = (e: React.FormEvent) => {
+  const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!trackingNumber) return;
     setIsSearching(true);
-    // Simulate API call
-    setTimeout(() => {
-      setIsSearching(false);
+    setResult(null);
+    setErrorMsg('');
+    
+    try {
+      const response = await fetch(`/api/tracking/${encodeURIComponent(trackingNumber)}`);
+      const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to find tracking number');
+      }
+      
+      setTrackingData(data);
       setResult('found');
-    }, 1500);
+    } catch (err: any) {
+      setResult('error');
+      setErrorMsg(err.message);
+    } finally {
+      setIsSearching(false);
+    }
   };
 
-  const statuses = [
-    { label: isAr ? 'تم استلام الطلب' : 'Order Received', date: '2023-10-01 10:00', icon: Package, done: true },
-    { label: isAr ? 'بانتظار المورد' : 'Waiting for Supplier', date: '2023-10-02 14:30', icon: Clock, done: true },
-    { label: isAr ? 'تم الفحص' : 'Inspected', date: '2023-10-05 09:15', icon: CheckCircle2, done: true },
-    { label: isAr ? 'تم التغليف' : 'Packaged', date: '2023-10-06 11:00', icon: Package, done: true },
-    { label: isAr ? 'تم الشحن' : 'Shipped', date: '2023-10-07 18:00', icon: Truck, done: true },
-    { label: isAr ? 'وصلت الرياض' : 'Arrived in Riyadh', date: '2023-10-15 08:00', icon: MapPin, done: false },
-    { label: isAr ? 'جاهزة للاستلام' : 'Ready for Pickup', date: '', icon: Package, done: false },
-  ];
+  const getStatuses = (currentStatusId: number) => {
+    const allStatuses = [
+      { id: 1, label: isAr ? 'تم استلام الطلب' : 'Received', icon: Package },
+      { id: 2, label: isAr ? 'جاري البحث عن مورد' : 'Searching Supplier', icon: Search },
+      { id: 3, label: isAr ? 'عرض السعر جاهز' : 'Quotation Ready', icon: Clock },
+      { id: 4, label: isAr ? 'بانتظار الموافقة' : 'Waiting Approval', icon: Clock },
+      { id: 5, label: isAr ? 'تم الشراء' : 'Purchased', icon: CheckCircle2 },
+      { id: 6, label: isAr ? 'وصلت المستودع' : 'Received Warehouse', icon: Package },
+      { id: 7, label: isAr ? 'قيد الفحص' : 'Inspection', icon: Search },
+      { id: 8, label: isAr ? 'قيد التغليف' : 'Packing', icon: Package },
+      { id: 9, label: isAr ? 'شحن جوي' : 'Air Freight', icon: Truck },
+      { id: 10, label: isAr ? 'التخليص الجمركي' : 'Customs', icon: CheckCircle2 },
+      { id: 11, label: isAr ? 'وصلت الرياض' : 'Arrived Riyadh', icon: MapPin },
+      { id: 12, label: isAr ? 'في الطريق إليك' : 'Out for Delivery', icon: Truck },
+      { id: 13, label: isAr ? 'تم التسليم' : 'Delivered', icon: CheckCircle2 },
+    ];
+    
+    return allStatuses.map(status => ({
+      ...status,
+      done: status.id <= currentStatusId,
+      date: status.id === currentStatusId ? trackingData?.date : ''
+    }));
+  };
+
+  const statuses = trackingData ? getStatuses(parseInt(trackingData.statusId || '1')) : [];
 
   return (
     <div className="pt-32 pb-20 min-h-screen bg-background">
@@ -65,10 +97,17 @@ export default function Tracking() {
           </div>
         )}
 
-        {result === 'found' && !isSearching && (
+        {result === 'error' && (
+          <div className="text-center text-destructive py-12 bg-destructive/10 rounded-3xl">
+            <p className="font-bold text-lg mb-2">{isAr ? 'عذراً، لم نتمكن من العثور على شحنتك' : 'Sorry, we could not find your shipment'}</p>
+            <p className="text-sm">{errorMsg}</p>
+          </div>
+        )}
+
+        {result === 'found' && !isSearching && trackingData && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-6 md:p-10 rounded-3xl relative overflow-hidden">
             <h3 className="text-2xl font-bold mb-8 border-b border-border pb-4 text-foreground">
-              {isAr ? 'حالة الشحنة:' : 'Shipment Status:'} <span className="text-accent ml-2" dir="ltr">{trackingNumber}</span>
+              {isAr ? 'حالة الشحنة:' : 'Shipment Status:'} <span className="text-accent ml-2" dir="ltr">{trackingData.trackingNumber}</span>
             </h3>
             
             <div className="relative pl-4 md:pl-0">

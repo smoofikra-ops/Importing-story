@@ -12,16 +12,14 @@ const resources = {
         admin: 'لوحة التحكم',
       },
       hero: {
-        line1: 'من المصنع في الصين...',
-        line2: 'إلى مستودعنا في الرياض...',
-        line3: 'ومن هناك إلى باب نشاطك التجاري.',
-        line4: 'ما تحتاج تسافر للصين...',
-        line4_2: 'إحنا نمثلك هناك.',
-        line5: 'ندور لك...',
-        line5_2: 'نتفاوض... نفحص... نشحن... ونتابع... حتى تستلم شحنتك.',
-        calcBtn: 'احسب تكلفة الشحن',
-        quoteBtn: 'اطلب عرض سعر',
-        whatsappBtn: 'تواصل واتساب',
+        badge: 'شحن سريع | سعر منافس | من المورد إلى بابك | تتبع مباشر | خدمة التشغيل السريع',
+        title1: 'اطلب المنتج اللي تبحث عنه...',
+        title2: 'ونحن نوفره ونوصله لك.',
+        subtitle: 'من البحث عن المورد وحتى وصول الطلب إلى بابك... نمو تاجر يتولى كل خطوة.',
+        btnSourcing: 'أريد توفير منتج',
+        btnShipping: 'أريد شحن منتجاتي',
+        btnFastFulfillment: 'خدمة التشغيل السريع',
+        btnCalc: 'احسب التكلفة',
       },
       trust: {
         officeGZ: 'مكتب في قوانزو',
@@ -120,7 +118,7 @@ const resources = {
         workingHours: 'أوقات العمل'
       },
       footer: {
-        rights: 'جميع الحقوق محفوظة لشركة الشهيلي للاستيراد من الصين'
+        rights: 'جميع الحقوق محفوظة لمنصة نمو تاجر'
       }
     }
   },
@@ -134,16 +132,14 @@ const resources = {
         admin: 'Admin',
       },
       hero: {
-        line1: 'From the factory in China...',
-        line2: 'To our warehouse in Riyadh...',
-        line3: 'And straight to your business door.',
-        line4: 'No need to travel to China...',
-        line4_2: 'We represent you there.',
-        line5: 'We search...',
-        line5_2: 'negotiate... inspect... ship... and track... until you receive your shipment.',
-        calcBtn: 'Calculate Shipping',
-        quoteBtn: 'Request Quote',
-        whatsappBtn: 'WhatsApp Us',
+        badge: 'Fast Shipping | Competitive Price | Supplier to Door | Live Tracking | Fast Fulfillment',
+        title1: 'Request the product you are looking for...',
+        title2: 'We source it and deliver it to you.',
+        subtitle: 'From finding the supplier to arriving at your door... Nomu Tajer handles every step.',
+        btnSourcing: 'I want to source a product',
+        btnShipping: 'I want to ship my products',
+        btnFastFulfillment: 'Fast Fulfillment',
+        btnCalc: 'Calculate Cost',
       },
       trust: {
         officeGZ: 'Office in Guangzhou',
@@ -242,7 +238,127 @@ const resources = {
         workingHours: 'Working Hours'
       },
       footer: {
-        rights: 'All rights reserved to Al-Shuhaili Import from China'
+        rights: 'All rights reserved to Nomu Tajer Platform'
+      }
+    }
+  },
+  zh: {
+    translation: {
+      nav: {
+        home: '首页',
+        services: '服务',
+        tracking: '追踪货物',
+        knowledge: '知识中心',
+        admin: '控制面板',
+      },
+      hero: {
+        badge: '快速空运 | 极具竞争力的价格 | 供应商到门 | 实时追踪 | 快速履约服务',
+        title1: '请求您正在寻找的产品...',
+        title2: '我们采购并将其交付给您。',
+        subtitle: '从寻找供应商到到达您家门... Nomu Tajer 平台处理每一步。',
+        btnSourcing: '我想要采购产品',
+        btnShipping: '我想要运送我的产品',
+        btnFastFulfillment: '快速履约服务',
+        btnCalc: '计算成本',
+      },
+      trust: {
+        officeGZ: '广州办公室',
+        warehouseRUH: '利雅得仓库',
+        arabicSupport: '阿拉伯语和英语支持',
+        updates: '持续更新',
+        pics: '发货前照片',
+        vid: '发货前视频',
+        receive: '利雅得内接收'
+      },
+      services: {
+        title: '我们的服务',
+        srv1: '仅发货',
+        srv1Desc: '如果您的产品已经在中国供应商那里准备好，我们将接收、检查并运送到利雅得。',
+        srv2: '全面进口',
+        srv2Desc: '如果您没有供应商，我们的团队会寻找合适的工厂，进行谈判、检验、购买并运送。'
+      },
+      shippingMethods: {
+        title: '运输方式',
+        airFast: '快速空运',
+        economic: '经济货运',
+        samples: '样品运输',
+        fcl: '整箱货运 (FCL)',
+        lcl: '拼箱货运 (LCL)',
+        comingSoon: '即将推出'
+      },
+      calc: {
+        title: '运费计算器',
+        step1: '个人详细信息',
+        step2: '产品详细信息',
+        step3: '货物尺寸',
+        name: '姓名',
+        phone: '电话号码',
+        city: '城市',
+        category: '产品类别',
+        categories: {
+          electronics: '电子产品',
+          clothes: '服装',
+          home: '家居用品',
+          restaurant: '餐厅设备',
+          factory: '工厂设备',
+          beauty: '美容护理',
+          cleaning: '清洁用品',
+          plastic: '塑料',
+          furniture: '家具',
+          accessories: '配件',
+          agriculture: '农业',
+          autoParts: '汽车配件',
+          other: '其他'
+        },
+        cartons: '纸箱数量',
+        length: '长度 (厘米)',
+        width: '宽度 (厘米)',
+        height: '高度 (厘米)',
+        weight: '重量 (公斤)',
+        volumetricWeight: '体积重量',
+        actualWeight: '实际重量',
+        chargeableWeight: '计费重量',
+        estCost: '预估费用',
+        largeShipmentMsg: '这批货物似乎大于标准空运。我们的专家团队将审核详细信息并联系您以提供最佳方案。',
+        sendToTeam: '发送详细信息给团队'
+      },
+      delivery: {
+        title: '交付和提取',
+        inRiyadh: '利雅得内',
+        outRiyadh: '利雅得外',
+        collect: '从我们利雅得仓库提取',
+        deliveryRiyadh: '利雅得内可送货',
+        shippingAll: '可运送至沙特阿拉伯所有地区',
+        costOnCustomer: '国内运费由客户承担'
+      },
+      whyUs: {
+        title: '为什么选择我们？',
+        p1Title: '不知道如何与供应商打交道？',
+        p1Desc: '交给我们吧。',
+        p2Title: '害怕将钱转给未知的供应商？',
+        p2Desc: '我们会跟进。',
+        p3Title: '第一次进口？',
+        p3Desc: '我们一步步带您走。',
+        p4Title: '没有时间？',
+        p4Desc: '我们处理细节。与其浪费时间搜索...不如让我们的团队代劳。'
+      },
+      timeline: {
+        title: '运作方式',
+        s1: '发送请求',
+        s2: '搜索或接收货物',
+        s3: '检验',
+        s4: '发货',
+        s5: '到达利雅得',
+        s6: '接收'
+      },
+      contact: {
+        title: '联系我们',
+        saudiNumber: '沙特号码',
+        chinaNumber: '中国号码',
+        workingHours: '工作时间'
+      },
+      footer: {
+        rights: '版权所有 Nomu Tajer 平台'
       }
     }
   }
