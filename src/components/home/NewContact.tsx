@@ -103,9 +103,14 @@ export default function NewContact() {
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="glass-card p-8 md:p-10 rounded-3xl"
+            className="glass-card p-8 md:p-10 rounded-3xl border-2 border-accent/20 shadow-2xl relative"
           >
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            {/* Template Frame Label */}
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-white px-6 py-1 rounded-full text-sm font-bold shadow-md">
+              نموذج الطلب السريع
+            </div>
+            
+            <form className="space-y-6 pt-4" onSubmit={(e) => e.preventDefault()}>
               <div>
                 <label className="block text-sm font-medium mb-2 text-foreground">نوع الخدمة المطلوبة</label>
                 <select 
@@ -126,11 +131,15 @@ export default function NewContact() {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-2 text-foreground">الاسم</label>
-                  <input type="text" className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-all text-foreground" placeholder="اسمك الكريم" />
+                  <input type="text" className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-all text-foreground" placeholder="ادخل اسمك هنا..." />
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2 text-foreground">رقم الجوال</label>
-                  <input type="tel" className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-all text-left text-foreground" dir="ltr" placeholder="05X XXX XXXX" />
+                  <input type="tel" className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-all text-left text-foreground" dir="ltr" placeholder="ادخل رقم الجوال هنا..." />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2 text-foreground">المدينة</label>
+                  <input type="text" className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-all text-foreground" placeholder="ادخل المدينة هنا..." />
                 </div>
               </div>
 

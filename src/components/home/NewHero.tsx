@@ -39,18 +39,21 @@ export default function NewHero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-5xl"
+          className="max-w-5xl relative"
         >
-          <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-white/90 text-sm font-medium mb-6">
+          {/* Animated Background for Text Visibility */}
+          <div className="absolute inset-0 bg-slate-900/40 blur-3xl rounded-[100px] z-[-1] animate-pulse"></div>
+
+          <div className="inline-block px-4 py-1.5 rounded-full bg-slate-900/60 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-6">
             {t('hero.badge')}
           </div>
           
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tight text-white leading-tight">
-            {t('hero.title1')} <br className="hidden md:block" />
-            <span className="text-gold">{t('hero.title2')}</span>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tight text-white leading-tight drop-shadow-2xl">
+            {t('hero.title1')} <br />
+            <span className="text-gold drop-shadow-lg">{t('hero.title2')}</span>
           </h1>
           
-          <p className="text-lg md:text-xl text-white/80 mb-10 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-white mb-10 max-w-3xl mx-auto leading-relaxed drop-shadow-md font-medium">
             {t('hero.subtitle')}
           </p>
           

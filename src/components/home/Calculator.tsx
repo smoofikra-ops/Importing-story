@@ -182,7 +182,11 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <div className="glass-card rounded-3xl p-6 md:p-10 relative overflow-hidden">
+          <div className="glass-card rounded-3xl p-6 md:p-10 relative overflow-hidden border-2 border-accent/20 shadow-2xl">
+            {/* Template Frame Label */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-accent text-white px-6 py-1 rounded-b-xl text-sm font-bold shadow-md z-10">
+              نموذج حاسبة الشحن
+            </div>
             
             {/* Progress Bar */}
             <div className="mb-8">

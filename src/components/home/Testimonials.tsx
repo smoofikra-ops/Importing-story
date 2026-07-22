@@ -22,7 +22,7 @@ export default function Testimonials() {
         <div className="absolute inset-y-0 left-0 w-16 md:w-48 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute inset-y-0 right-0 w-16 md:w-48 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-        <div className="flex animate-marquee-slow group-hover:[animation-play-state:paused] overflow-x-auto md:overflow-x-visible no-scrollbar pb-8 pt-4">
+        <div className="flex animate-marquee-fast group-hover:[animation-play-state:paused] overflow-x-auto md:overflow-x-visible no-scrollbar pb-8 pt-4">
           {[...reviews, ...reviews, ...reviews].map((review, idx) => (
             <div key={idx} className="mx-4 w-[380px] shrink-0 glass-card p-8 rounded-3xl flex flex-col justify-between whitespace-normal relative">
               <span className="absolute top-4 left-6 text-[10px] bg-secondary/10 text-secondary-foreground/60 px-2 py-1 rounded-full border border-border">نموذج</span>

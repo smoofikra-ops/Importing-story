@@ -21,26 +21,42 @@ export default function WhyUs() {
           <h2 className="text-4xl font-bold mb-4 text-foreground">ليش نمو تاجر؟</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-          {reasons.map((r, idx) => {
-            const Icon = r.icon;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="p-8 rounded-3xl glass-card text-center flex flex-col items-center"
-              >
-                <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6 text-accent">
-                  <Icon className="w-8 h-8" />
+        <div className="relative w-full overflow-hidden flex flex-col gap-6 py-4">
+          <div className="flex w-fit animate-marquee hover:[animation-play-state:paused] gap-6">
+            {[...reasons.slice(0, 4), ...reasons.slice(0, 4), ...reasons.slice(0, 4)].map((r, idx) => {
+              const Icon = r.icon;
+              return (
+                <div
+                  key={idx}
+                  className="w-[300px] sm:w-[350px] shrink-0 p-8 rounded-3xl glass-card text-center flex flex-col items-center"
+                >
+                  <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6 text-accent">
+                    <Icon className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-foreground">{r.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm">{r.desc}</p>
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-foreground">{r.title}</h3>
-                <p className="text-muted-foreground leading-relaxed text-sm">{r.desc}</p>
-              </motion.div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          <div className="flex w-fit animate-marquee-slow hover:[animation-play-state:paused] gap-6" style={{ animationDirection: 'reverse' }}>
+            {[...reasons.slice(4, 8), ...reasons.slice(4, 8), ...reasons.slice(4, 8)].map((r, idx) => {
+              const Icon = r.icon;
+              return (
+                <div
+                  key={idx}
+                  className="w-[300px] sm:w-[350px] shrink-0 p-8 rounded-3xl glass-card text-center flex flex-col items-center"
+                >
+                  <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6 text-accent">
+                    <Icon className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-foreground">{r.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm">{r.desc}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
