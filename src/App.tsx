@@ -8,6 +8,7 @@ import Knowledge from './pages/Knowledge';
 import Admin from './pages/Admin';
 import AnnouncementBanner from './components/layout/AnnouncementBanner';
 import FloatingButtons from './components/layout/FloatingButtons';
+import MouseGlow from './components/MouseGlow';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import './i18n';
@@ -30,6 +31,7 @@ export default function App() {
 
   return (
     <Router>
+      <MouseGlow />
       <FloatingButtons />
       <div className="min-h-screen flex flex-col bg-background text-foreground font-sans relative z-0 transition-colors duration-500">
         <AnnouncementBanner />

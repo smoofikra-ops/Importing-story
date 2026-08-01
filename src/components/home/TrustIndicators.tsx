@@ -37,7 +37,7 @@ export default function TrustIndicators() {
   return (
     <section className="py-16 border-y border-slate-200 dark:border-white/5 bg-secondary/5">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-4 md:grid-cols-4 gap-2 md:gap-6 max-w-6xl mx-auto overflow-x-auto pb-4 md:pb-0 scrollbar-hide" >
           {metrics.map((metric, idx) => {
             const Icon = metric.icon;
             return (
@@ -47,16 +47,16 @@ export default function TrustIndicators() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="glass-card p-6 md:p-8 rounded-3xl text-center flex flex-col items-center justify-center relative overflow-hidden"
+                className="glass-card p-4 md:p-8 rounded-[1.5rem] md:rounded-3xl text-center flex flex-col items-center justify-center relative overflow-hidden min-w-[120px] md:min-w-0"
               >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-gold opacity-50" />
-                <div className="w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center text-accent mb-4">
-                  <Icon className="w-7 h-7" />
+                <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-accent/10 flex items-center justify-center text-accent mb-3 md:mb-4 shrink-0">
+                  <Icon className="w-5 h-5 md:w-7 md:h-7" />
                 </div>
-                <p className="text-3xl md:text-5xl font-bold text-accent mb-2">
+                <p className="text-xl md:text-5xl font-bold text-accent mb-1 md:mb-2 leading-none">
                   <CountUp end={metric.value} suffix={metric.suffix} />
                 </p>
-                <p className="text-sm md:text-base text-muted-foreground font-semibold">{metric.label}</p>
+                <p className="text-[10px] md:text-base text-muted-foreground font-semibold leading-tight">{metric.label}</p>
               </motion.div>
             )
           })}

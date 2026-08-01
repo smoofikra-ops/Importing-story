@@ -22,33 +22,28 @@ export default function Portfolio() {
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">رحلة شحنتك تمر بعدة مراحل مدروسة لضمان وصولها بأمان.</p>
         </div>
 
-        <div className="flex overflow-x-auto pb-8 gap-6 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-          {items.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              onClick={() => setSelectedItem(item)}
-              className="min-w-[300px] md:min-w-[400px] h-[250px] md:h-[300px] rounded-2xl overflow-hidden relative cursor-pointer snap-center group glass-card"
-            >
-              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url(${item.image})` }} />
-              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500" />
-              
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                {item.type === 'video' && (
-                  <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
-                    <Play className="text-white w-8 h-8 ml-1" />
-                  </div>
-                )}
+        <div className="relative w-full overflow-hidden">
+          {/* Gradient Masks */}
+          <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+
+          <div className="flex animate-marquee gap-4 md:gap-6 pb-8 pt-4 w-fit">
+            {[...items, ...items, ...items].map((item, idx) => (
+              <div
+                key={`${item.id}-${idx}`}
+                onClick={() => setSelectedItem(item)}
+                className="w-[280px] md:w-[350px] shrink-0 h-[200px] md:h-[250px] rounded-3xl overflow-hidden relative cursor-pointer group glass-card shadow-lg hover:shadow-xl hover:-translate-y-2 transition-all duration-500"
+              >
+                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style={{ backgroundImage: `url(${item.image})` }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-500 group-hover:opacity-80" />
+                
+                <div className="absolute bottom-0 left-0 w-full p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                  <span className="text-accent text-sm font-bold mb-2 block">{item.id > 6 ? item.id % 6 || 6 : item.id} المرحلة</span>
+                  <h3 className="text-xl font-bold text-white">{item.title}</h3>
+                </div>
               </div>
-              
-              <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 to-transparent">
-                <h3 className="text-xl font-bold text-white">{item.title}</h3>
-              </div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 

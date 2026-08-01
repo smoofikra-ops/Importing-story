@@ -24,7 +24,7 @@ export default function NewHero() {
           autoPlay 
           loop 
           muted 
-          defaultMuted
+          
           playsInline
           preload="auto"
           className="absolute inset-0 w-full h-full object-cover opacity-60"

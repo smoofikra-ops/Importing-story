@@ -21,37 +21,37 @@ export default function WhyUs() {
           <h2 className="text-4xl font-bold mb-4 text-foreground">ليش نمو تاجر؟</h2>
         </div>
 
-        <div className="relative w-full overflow-hidden flex flex-col gap-6 py-4">
-          <div className="flex w-fit animate-marquee hover:[animation-play-state:paused] gap-6">
+        <div className="relative w-full overflow-hidden flex flex-col gap-4 py-4">
+          <div className="flex w-fit animate-marquee gap-4">
             {[...reasons.slice(0, 4), ...reasons.slice(0, 4), ...reasons.slice(0, 4)].map((r, idx) => {
               const Icon = r.icon;
               return (
                 <div
                   key={idx}
-                  className="w-[300px] sm:w-[350px] shrink-0 p-8 rounded-3xl glass-card text-center flex flex-col items-center"
+                  className="w-[300px] shrink-0 p-6 rounded-3xl glass-card text-center flex flex-col items-center"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6 text-accent">
-                    <Icon className="w-8 h-8" />
+                  <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-4 text-accent">
+                    <Icon className="w-7 h-7" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{r.title}</h3>
+                  <h3 className="text-lg font-bold mb-2 text-foreground">{r.title}</h3>
                   <p className="text-muted-foreground leading-relaxed text-sm">{r.desc}</p>
                 </div>
               );
             })}
           </div>
 
-          <div className="flex w-fit animate-marquee-slow hover:[animation-play-state:paused] gap-6" style={{ animationDirection: 'reverse' }}>
+          <div className="flex w-fit animate-marquee-slow gap-4" style={{ animationDirection: 'reverse' }}>
             {[...reasons.slice(4, 8), ...reasons.slice(4, 8), ...reasons.slice(4, 8)].map((r, idx) => {
               const Icon = r.icon;
               return (
                 <div
                   key={idx}
-                  className="w-[300px] sm:w-[350px] shrink-0 p-8 rounded-3xl glass-card text-center flex flex-col items-center"
+                  className="w-[300px] shrink-0 p-6 rounded-3xl glass-card text-center flex flex-col items-center"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6 text-accent">
-                    <Icon className="w-8 h-8" />
+                  <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-4 text-accent">
+                    <Icon className="w-7 h-7" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{r.title}</h3>
+                  <h3 className="text-lg font-bold mb-2 text-foreground">{r.title}</h3>
                   <p className="text-muted-foreground leading-relaxed text-sm">{r.desc}</p>
                 </div>
               );

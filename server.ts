@@ -25,8 +25,7 @@ async function startServer() {
       const auth = new google.auth.GoogleAuth({
         scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
       });
-      const authClient = await auth.getClient();
-      const sheets = google.sheets({ version: "v4", auth: authClient });
+      const sheets = google.sheets({ version: "v4", auth });
 
       const spreadsheetId = process.env.SPREADSHEET_ID;
       

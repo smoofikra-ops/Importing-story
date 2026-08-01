@@ -19,27 +19,26 @@ export default function NewFAQ() {
   ];
 
   return (
-    <section id="faq" className="py-24 relative z-10 bg-secondary/30">
+    <section id="faq" className="py-16 relative z-10 bg-transparent">
       <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">الأسئلة الشائعة</h2>
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold mb-3">الأسئلة الشائعة</h2>
         </div>
-
-        <div className="space-y-4">
+        <div className="space-y-3">
           {faqs.map((faq, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="glass-card rounded-xl overflow-hidden"
+              className="glass-card rounded-xl overflow-hidden transition-all duration-300 hover:border-accent/30"
             >
               <button
                 onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
-                className="w-full px-6 py-5 flex items-center justify-between text-right"
+                className="w-full px-5 py-4 flex items-center justify-between text-right"
               >
-                <span className="font-bold text-lg">{faq.q}</span>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${openIdx === idx ? 'bg-accent text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white'}`}>
+                <span className="font-bold text-base md:text-lg">{faq.q}</span>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors shrink-0 ${openIdx === idx ? 'bg-accent text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white'}`}>
                   {openIdx === idx ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                 </div>
               </button>
@@ -50,9 +49,9 @@ export default function NewFAQ() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.2, ease: "easeInOut" }}
                   >
-                    <div className="px-6 pb-5 text-muted-foreground leading-relaxed">
+                    <div className="px-5 pb-4 text-sm md:text-base text-muted-foreground leading-relaxed">
                       {faq.a}
                     </div>
                   </motion.div>
