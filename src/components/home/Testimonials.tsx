@@ -12,10 +12,10 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-10 md:py-20 relative z-10 overflow-hidden bg-transparent">
-      <div className="container mx-auto px-4 md:px-6 mb-6 md:mb-12 text-center">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 text-foreground">آراء العملاء</h2>
-        <p className="text-xs sm:text-sm md:text-base text-muted-foreground">
+    <section className="py-12 md:py-20 relative z-10 overflow-hidden bg-transparent" dir="rtl">
+      <div className="container mx-auto px-4 md:px-6 mb-8 md:mb-12 text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-3 text-foreground tracking-tight">آراء العملاء</h2>
+        <p className="text-base sm:text-lg md:text-xl text-muted-foreground">
           آراء نفخر بها من شركاء نجاحنا في التجارة والاستيراد
         </p>
       </div>
@@ -24,26 +24,26 @@ export default function Testimonials() {
         <InfiniteMarquee
           items={reviews}
           direction="left"
-          speed={68}
+          speed={32}
           gap="gap-3 sm:gap-4 md:gap-6"
           pauseOnHover={true}
           renderItem={(review, idx) => (
             <TiltCard key={`testimonial-${idx}`} maxTilt={2}>
-              <div className="w-[66vw] min-w-[235px] max-w-[285px] sm:w-[320px] sm:max-w-none md:w-[380px] shrink-0 glass-card p-4 sm:p-6 md:p-8 rounded-2xl flex flex-col justify-between min-h-[190px] sm:min-h-[220px]">
+              <div className="w-[47vw] min-w-[170px] max-w-[260px] sm:w-[320px] md:w-[380px] shrink-0 glass-card p-4 sm:p-6 md:p-7 rounded-2xl flex flex-col justify-between min-h-[190px] sm:min-h-[220px] text-right border border-border/80 bg-white/95 shadow-sm">
                 <div>
-                  <div className="flex justify-between items-start mb-2 sm:mb-3">
-                    <span className="text-[10px] sm:text-xs bg-accent/10 text-accent px-2.5 py-0.5 rounded-full font-semibold border border-accent/20">
+                  <div className="flex justify-between items-start mb-2.5 sm:mb-3">
+                    <span className="text-[10px] sm:text-xs bg-accent/10 text-accent px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full font-semibold border border-accent/20">
                       تجربة معتمدة
                     </span>
                     <span className="text-2xl sm:text-3xl text-gold/60 font-serif leading-none">"</span>
                   </div>
                   
-                  <p className="text-xs sm:text-sm md:text-base leading-relaxed mb-4 text-foreground line-clamp-4 font-normal">
+                  <p className="text-xs sm:text-sm md:text-base leading-relaxed mb-3 sm:mb-4 text-foreground font-normal line-clamp-4 sm:line-clamp-none text-right">
                     {review.text}
                   </p>
                 </div>
                 
-                <div className="flex items-center gap-2.5 sm:gap-3.5 pt-3 border-t border-border/60">
+                <div className="flex items-center gap-2.5 sm:gap-3 pt-3 border-t border-border/60 text-right">
                   <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full bg-accent/15 flex items-center justify-center text-accent font-bold text-xs sm:text-sm border border-accent/30">
                     {review.author[0]}
                   </div>

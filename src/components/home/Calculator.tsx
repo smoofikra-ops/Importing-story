@@ -170,21 +170,21 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
   };
 
   return (
-    <section id="calculator" className="py-10 md:py-20 relative z-10 overflow-hidden bg-secondary/5 border-y border-border">
-      <div className="container mx-auto px-3 sm:px-4 md:px-6 relative">
-        <div className="text-center mb-6 md:mb-10">
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-2 text-foreground">
+    <section id="calculator" className="py-12 md:py-24 relative z-10 overflow-hidden bg-transparent">
+      <div className="container mx-auto px-4 md:px-6 relative">
+        <div className="text-center mb-8 md:mb-14">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-3 text-foreground tracking-tight">
             حاسبة شحن المنتجات التقريبية
           </h2>
-          <p className="text-muted-foreground text-xs sm:text-base md:text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
             اعرف تكلفة شحنتك التقريبية خلال ثوانٍ.
           </p>
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-7 md:p-10 relative overflow-hidden border border-accent/20 shadow-xl">
+          <div className="glass-card rounded-2xl md:rounded-3xl p-5 sm:p-8 md:p-10 relative overflow-hidden border border-accent/25 shadow-xl">
             {/* Template Frame Label */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-accent text-white px-4 py-0.5 md:px-6 md:py-1 rounded-b-xl text-xs sm:text-sm font-bold shadow-md z-10">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-accent text-white px-5 py-1 md:px-7 md:py-1.5 rounded-b-xl text-xs sm:text-sm font-bold shadow-md z-10">
               نموذج حاسبة الشحن
             </div>
             

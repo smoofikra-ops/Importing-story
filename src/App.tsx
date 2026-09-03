@@ -19,14 +19,9 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = i18n.language;
-    // Apply theme
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark' || !savedTheme) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    // Strictly Light Theme: remove dark mode
+    document.documentElement.classList.remove('dark');
+    localStorage.removeItem('theme');
   }, [i18n.language]);
 
   return (

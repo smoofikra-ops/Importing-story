@@ -33,7 +33,7 @@ export default function MouseGlow() {
     <motion.div
       className="pointer-events-none fixed inset-0 z-[100] transition-opacity duration-300 hidden md:block"
       animate={{
-        background: `radial-gradient(${isHovering ? '800px' : '600px'} circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(0, 102, 255, ${isHovering ? 0.05 : 0.03}), transparent 40%)`
+        background: `radial-gradient(${isHovering ? '700px' : '500px'} circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(15, 118, 110, ${isHovering ? 0.05 : 0.025}), transparent 50%)`
       }}
       transition={{ type: "tween", ease: "backOut", duration: 0.15 }}
     />

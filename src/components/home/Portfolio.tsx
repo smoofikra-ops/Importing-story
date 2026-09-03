@@ -12,7 +12,11 @@ interface StepItem {
   image: string;
 }
 
-export default function Portfolio() {
+interface PortfolioProps {
+  enterProgress?: number;
+}
+
+export default function Portfolio({ enterProgress }: PortfolioProps) {
   const [selectedItem, setSelectedItem] = useState<StepItem | null>(null);
 
   const steps: StepItem[] = [
@@ -67,52 +71,64 @@ export default function Portfolio() {
     },
   ];
 
+  // Crossfade transition from Challenge story
+  const hasEnterTransition = enterProgress !== undefined;
+  const enterOpacity = hasEnterTransition ? Math.min(1, Math.max(0.35, 0.35 + 0.65 * enterProgress)) : 1;
+  const enterTranslateY = hasEnterTransition ? (1 - Math.min(1, Math.max(0, enterProgress))) * 28 : 0;
+
   return (
-    <section id="portfolio" className="py-10 md:py-20 relative z-10 overflow-hidden">
+    <section 
+      id="portfolio" 
+      className="pt-6 pb-12 sm:pt-10 sm:pb-16 md:pt-16 md:pb-24 relative z-10 overflow-hidden bg-transparent transition-all duration-100 ease-out will-change-transform"
+      style={{
+        opacity: enterOpacity,
+        transform: `translateY(${enterTranslateY}px)`
+      }}
+    >
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-6 md:mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 text-foreground">كيف نعمل؟</h2>
-          <p className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
+        <div className="text-center mb-8 md:mb-14">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-3 text-foreground tracking-tight">كيف نعمل؟</h2>
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed">
             رحلة شحنتك تمر بـ 7 مراحل مدروسة لضمان وصولها بأمان من المصدر حتى بابك
           </p>
         </div>
       </div>
 
-      {/* Infinite Marquee: 3 cards visible on mobile, slow, readable, gap-free */}
-      <div className="py-2">
+      {/* Infinite Marquee: Showing 2-2.5 cards on mobile (44-48vw) with brisk 36px/s motion */}
+      <div className="py-2" dir="rtl">
         <InfiniteMarquee
           items={steps}
           direction="left"
-          speed={64}
-          gap="gap-2 sm:gap-3 md:gap-5"
+          speed={36}
+          gap="gap-3 sm:gap-4 md:gap-5"
           pauseOnHover={true}
           renderItem={(item) => (
             <TiltCard key={`step-${item.id}`} maxTilt={2.5}>
               <div
                 onClick={() => setSelectedItem(item)}
-                className="w-[30vw] min-w-[105px] max-w-[130px] sm:w-[180px] sm:max-w-none md:w-[270px] shrink-0 h-[145px] sm:h-[185px] md:h-[220px] rounded-2xl overflow-hidden relative cursor-pointer group glass-card shadow-md transition-all duration-300"
+                className="w-[46vw] min-w-[165px] max-w-[240px] sm:w-[240px] md:w-[290px] shrink-0 h-[180px] sm:h-[210px] md:h-[240px] rounded-2xl overflow-hidden relative cursor-pointer group glass-card shadow-md transition-all duration-300"
               >
                 {/* Background photo */}
                 <div 
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-108" 
                   style={{ backgroundImage: `url(${item.image})` }} 
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 transition-opacity duration-300 group-hover:from-black/95" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10 transition-opacity duration-300 group-hover:from-black/95" />
                 
                 {/* Zoom indicator on hover */}
-                <div className="absolute top-2 left-2 w-6 h-6 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ZoomIn className="w-3 h-3" />
+                <div className="absolute top-2.5 left-2.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white/90 opacity-80 group-hover:opacity-100 transition-opacity">
+                  <ZoomIn className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
 
                 {/* Content Overlay */}
-                <div className="absolute bottom-0 left-0 w-full p-2.5 sm:p-4 text-right">
-                  <span className="text-gold text-[9px] sm:text-xs font-bold block mb-0.5 leading-none">
+                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 text-right">
+                  <span className="text-gold text-[10px] sm:text-xs md:text-sm font-bold block mb-0.5 leading-none">
                     {item.stepName}
                   </span>
-                  <h3 className="text-[11px] sm:text-sm md:text-base font-bold text-white leading-tight">
+                  <h3 className="text-xs sm:text-base md:text-lg font-bold text-white leading-snug line-clamp-1">
                     {item.title}
                   </h3>
-                  <p className="hidden md:block text-[11px] text-white/80 line-clamp-2 mt-1 font-normal">
+                  <p className="text-[10px] sm:text-xs md:text-sm text-white/85 line-clamp-2 mt-1 font-normal leading-relaxed">
                     {item.desc}
                   </p>
                 </div>

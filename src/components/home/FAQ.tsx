@@ -31,20 +31,25 @@ export default function FAQ() {
   ];
 
   return (
-    <section className="py-20 relative z-10" dir={isAr ? 'rtl' : 'ltr'}>
+    <section className="py-12 md:py-24 relative z-10 bg-transparent" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold">{isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h2>
+        <div className="text-center mb-8 md:mb-14">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground mb-3 tracking-tight">
+            {isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
+          </h2>
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mx-auto">
+            {isAr ? 'إجابات واضحة ومباشرة لأكثر الأسئلة تكراراً حول خدماتنا' : 'Clear answers to the most common questions about our services'}
+          </p>
         </div>
         
-        <div className="max-w-3xl mx-auto glass-card p-6 md:p-8 rounded-3xl">
+        <div className="max-w-3xl mx-auto glass-card p-6 sm:p-8 md:p-10 rounded-2xl md:rounded-3xl border border-border/80 shadow-lg">
           <Accordion className="w-full">
             {faqs.map((faq, idx) => (
-              <AccordionItem key={idx} value={`item-${idx}`} className="border-border">
-                <AccordionTrigger className={`hover:no-underline text-foreground hover:text-accent text-lg font-semibold py-4 ${isAr ? 'text-right' : 'text-left'}`}>
+              <AccordionItem key={idx} value={`item-${idx}`} className="border-border/60">
+                <AccordionTrigger className={`hover:no-underline text-foreground hover:text-accent text-base sm:text-lg md:text-xl font-bold py-4 sm:py-5 ${isAr ? 'text-right' : 'text-left'}`}>
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className={`text-muted-foreground leading-relaxed text-base ${isAr ? 'text-right' : 'text-left'}`}>
+                <AccordionContent className={`text-muted-foreground leading-relaxed text-sm sm:text-base md:text-lg pb-4 sm:pb-5 font-normal ${isAr ? 'text-right' : 'text-left'}`}>
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
