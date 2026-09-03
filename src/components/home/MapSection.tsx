@@ -19,15 +19,15 @@ export default function MapSection() {
   }, []);
 
   return (
-    <section className="py-24 relative z-10 bg-secondary/20">
+    <section className="py-10 md:py-20 relative z-10 bg-secondary/20">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">مكاتبنا</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">لدينا فريق يعمل في قوانزو بالصين، بالإضافة إلى مستودعنا الرئيسي في الرياض - حي السلي، لمتابعة شحنات عملائنا واستلامها.</p>
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 text-foreground">مكاتبنا</h2>
+          <p className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-xl mx-auto">لدينا فريق يعمل في قوانزو بالصين، بالإضافة إلى مستودعنا الرئيسي في الرياض - حي السلي، لمتابعة شحنات عملائنا واستلامها.</p>
         </div>
 
         <div className="relative max-w-5xl mx-auto">
-          <div className="relative h-[400px] md:h-[500px] rounded-[2rem] overflow-hidden glass-card bg-background border border-border shadow-2xl">
+          <div className="relative h-[280px] sm:h-[360px] md:h-[450px] rounded-2xl md:rounded-[2rem] overflow-hidden glass-card bg-background border border-border shadow-xl">
             <iframe 
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115891.80164287754!2d46.7570415!3d24.8073831!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sRiyadh%20Saudi%20Arabia!5e0!3m2!1sen!2sus!4v1714000000000!5m2!1sen!2sus" 
               width="100%" 

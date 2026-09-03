@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import InfiniteMarquee from '../ui/InfiniteMarquee';
+import TiltCard from '../ui/TiltCard';
 
 export default function Testimonials() {
   const reviews = [
@@ -7,40 +8,58 @@ export default function Testimonials() {
     { text: "اللي ميزهم هو الشفافية في التكاليف والأسعار قبل الشراء. استلمت شحنتي في الوقت المحدد بدون تأخير.", author: "أحمد الدوسري", type: "تاجر جملة", city: "جدة" },
     { text: "وفروا لي عناء البحث عن الموردين. لقوا لي مصنع ممتاز ونفذوا طلبي بسرعة واحترافية.", author: "عبدالله الشمري", type: "مؤسسة تجارية", city: "الدمام" },
     { text: "توثيق البضاعة بالصور قبل شحنها ريحني كثير. أنصح بالتعامل معهم لكل شخص يستورد لأول مرة.", author: "خالد العنزي", type: "رائد أعمال", city: "مكة المكرمة" },
-    { text: "شحن جوي سريع وتخليص جمركي ميسر. تجربة متكاملة سهلت علي الكثير من الجهد.", author: "سعود الحربي", type: "مورد معدات", city: "القصيم" },
+    { text: "شحن جوي سريع وتخليص جمركي ميسر. تجربة متكاملة سهلت علي الكثير من الجهد والوقت.", author: "سعود الحربي", type: "مورد معدات", city: "القصيم" },
   ];
 
   return (
-    <section className="py-16 relative z-10 overflow-hidden bg-transparent">
-      <div className="container mx-auto px-4 md:px-6 mb-12 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-3 text-foreground">آراء العملاء</h2>
-        <p className="text-muted-foreground text-base md:text-lg">آراء نفخر بها من شركاء نجاحنا.</p>
+    <section className="py-10 md:py-20 relative z-10 overflow-hidden bg-transparent">
+      <div className="container mx-auto px-4 md:px-6 mb-6 md:mb-12 text-center">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 text-foreground">آراء العملاء</h2>
+        <p className="text-xs sm:text-sm md:text-base text-muted-foreground">
+          آراء نفخر بها من شركاء نجاحنا في التجارة والاستيراد
+        </p>
       </div>
-      <div className="relative flex w-full overflow-hidden">
-        {/* Gradient Masks */}
-        <div className="absolute inset-y-0 left-0 w-24 md:w-64 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-24 md:w-64 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-        <div className="flex animate-marquee overflow-x-auto md:overflow-x-visible no-scrollbar pb-12 pt-4">
-          {[...reviews, ...reviews, ...reviews].map((review, idx) => (
-            <div key={idx} className="mx-4 w-[340px] md:w-[400px] shrink-0 glass-card p-6 md:p-8 rounded-[2rem] rounded-tr-sm flex flex-col justify-between whitespace-normal relative hover:-translate-y-2 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-accent/5">
-              <span className="absolute top-4 left-6 text-[10px] bg-secondary/30 text-foreground px-2 py-1 rounded-full border border-border font-medium">نموذج</span>
-              <p className="text-base md:text-lg leading-relaxed mb-6 font-medium text-foreground relative z-10 mt-2">
-                <span className="text-4xl text-accent opacity-20 absolute -top-4 -right-2">"</span>
-                {review.text}
-              </p>
-              <div className="flex items-center gap-4 mt-auto">
-                <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-tr from-accent to-accent/60 flex items-center justify-center text-white font-bold text-lg shadow-md">
-                  {review.author[0]}
+      <div className="py-2">
+        <InfiniteMarquee
+          items={reviews}
+          direction="left"
+          speed={68}
+          gap="gap-3 sm:gap-4 md:gap-6"
+          pauseOnHover={true}
+          renderItem={(review, idx) => (
+            <TiltCard key={`testimonial-${idx}`} maxTilt={2}>
+              <div className="w-[66vw] min-w-[235px] max-w-[285px] sm:w-[320px] sm:max-w-none md:w-[380px] shrink-0 glass-card p-4 sm:p-6 md:p-8 rounded-2xl flex flex-col justify-between min-h-[190px] sm:min-h-[220px]">
+                <div>
+                  <div className="flex justify-between items-start mb-2 sm:mb-3">
+                    <span className="text-[10px] sm:text-xs bg-accent/10 text-accent px-2.5 py-0.5 rounded-full font-semibold border border-accent/20">
+                      تجربة معتمدة
+                    </span>
+                    <span className="text-2xl sm:text-3xl text-gold/60 font-serif leading-none">"</span>
+                  </div>
+                  
+                  <p className="text-xs sm:text-sm md:text-base leading-relaxed mb-4 text-foreground line-clamp-4 font-normal">
+                    {review.text}
+                  </p>
                 </div>
-                <div className="flex flex-col">
-                  <span className="font-bold text-foreground text-sm md:text-base">{review.author}</span>
-                  <span className="text-xs md:text-sm text-muted-foreground">{review.type} - {review.city}</span>
+                
+                <div className="flex items-center gap-2.5 sm:gap-3.5 pt-3 border-t border-border/60">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full bg-accent/15 flex items-center justify-center text-accent font-bold text-xs sm:text-sm border border-accent/30">
+                    {review.author[0]}
+                  </div>
+                  <div className="flex flex-col text-right">
+                    <span className="font-bold text-foreground text-xs sm:text-sm md:text-base leading-snug">
+                      {review.author}
+                    </span>
+                    <span className="text-[10px] sm:text-xs text-muted-foreground leading-snug">
+                      {review.type} • {review.city}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            </TiltCard>
+          )}
+        />
       </div>
     </section>
   );

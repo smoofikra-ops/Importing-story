@@ -1,98 +1,150 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { PackageSearch, PlaneTakeoff, Calculator, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+const DESKTOP_VIDEO = "https://k.top4top.io/m_3850squlp1.mp4";
+const MOBILE_VIDEO = "https://nmolabs-cdn.b-cdn.net/nomu-tajer/public/media/hero/mobile/nomu-tajer-hero-mobile.mp4";
+
 export default function NewHero() {
   const { t } = useTranslation();
-  const videoRef = React.useRef<HTMLVideoElement>(null);
-
-  React.useEffect(() => {
-    if (videoRef.current) {
-      // Ensuring it plays and possibly increasing playback rate if that's what was meant by 'fast play'
-      videoRef.current.playbackRate = 1.25;
-      videoRef.current.play().catch((e) => console.error("Auto-play failed:", e));
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMobile, setIsMobile] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth < 768;
     }
+    return false;
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 1.15;
+      videoRef.current.play().catch((e) => {
+        // Auto-play might require user gesture in some browsers
+        console.debug("Video autoplay handled:", e);
+      });
+    }
+  }, [isMobile]);
+
+  const [videoSrc, setVideoSrc] = useState<string>(() => (isMobile ? MOBILE_VIDEO : DESKTOP_VIDEO));
+
+  useEffect(() => {
+    setVideoSrc(isMobile ? MOBILE_VIDEO : DESKTOP_VIDEO);
+  }, [isMobile]);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-900">
-      {/* Background Video */}
-      <div className="absolute inset-0 z-0 bg-slate-950">
+    <section className="relative h-[84svh] min-h-[550px] max-h-[780px] md:h-auto md:min-h-screen flex items-center justify-center overflow-hidden bg-slate-950">
+      {/* Background Video with responsive source (visible subject framing on mobile & desktop) */}
+      <div className="absolute inset-0 z-0 bg-slate-950 overflow-hidden">
         <video 
+          key={videoSrc}
           ref={videoRef}
           autoPlay 
           loop 
           muted 
-          
           playsInline
           preload="auto"
-          className="absolute inset-0 w-full h-full object-cover opacity-60"
+          onError={() => {
+            // Fallback to desktop video if mobile CDN stream is unavailable
+            if (videoSrc !== DESKTOP_VIDEO) {
+              setVideoSrc(DESKTOP_VIDEO);
+            }
+          }}
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-95 transition-opacity duration-700"
+          style={{ filter: 'brightness(0.96) contrast(1.04)' }}
         >
-          <source src="https://k.top4top.io/m_3850squlp1.mp4" type="video/mp4" />
+          <source src={videoSrc} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/50 to-background z-10" />
+
+        {/* Cinematic light overlay: preserves visibility of Saudi merchant & China warehouse activity */}
+        <div 
+          className="absolute inset-0 pointer-events-none z-10" 
+          style={{ backgroundColor: 'rgba(6, 12, 22, 0.34)' }}
+        />
+
+        {/* Localized vertical vignette: smooth top & bottom edge transition */}
+        <div 
+          className="absolute inset-0 pointer-events-none z-10"
+          style={{
+            background: 'linear-gradient(to bottom, rgba(8, 15, 25, 0.28) 0%, rgba(8, 15, 25, 0.12) 35%, rgba(8, 15, 25, 0.36) 75%, rgba(11, 18, 32, 0.88) 100%)'
+          }}
+        />
       </div>
 
-      <div className="container relative z-20 px-4 md:px-6 flex flex-col items-center text-center mt-24">
+      <div className="container relative z-20 px-3 sm:px-4 md:px-6 flex flex-col items-center text-center mt-14 sm:mt-16 md:mt-24">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
           className="max-w-5xl relative"
         >
-          {/* Animated Background for Text Visibility */}
-          <div className="absolute inset-0 bg-slate-900/40 blur-3xl rounded-[100px] z-[-1] animate-pulse"></div>
+          {/* Localized contrast pod behind text so video is fully visible without global darkness */}
+          <div 
+            className="absolute inset-0 -inset-x-4 -inset-y-6 sm:-inset-x-8 sm:-inset-y-8 rounded-3xl z-[-1] pointer-events-none"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(6, 12, 22, 0.58) 0%, rgba(6, 12, 22, 0.28) 65%, transparent 100%)',
+            }}
+          />
 
-          <div className="inline-block px-4 py-1.5 rounded-full bg-slate-900/60 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-6">
+          <div className="inline-block px-3.5 py-1 md:px-4 md:py-1.5 rounded-full bg-slate-900/80 backdrop-blur-sm border border-white/25 text-white text-xs md:text-sm font-medium mb-3 md:mb-6 shadow-sm">
             {t('hero.badge')}
           </div>
           
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tight text-white leading-tight drop-shadow-2xl">
+          <h1 className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-black mb-3 md:mb-5 tracking-tight text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
             {t('hero.title1')} <br />
-            <span className="text-gold drop-shadow-lg">{t('hero.title2')}</span>
+            <span className="text-gold drop-shadow-[0_2px_10px_rgba(200,155,60,0.4)]">{t('hero.title2')}</span>
           </h1>
           
-          <p className="text-lg md:text-xl text-white mb-10 max-w-3xl mx-auto leading-relaxed drop-shadow-md font-medium">
+          <p className="text-xs sm:text-base md:text-xl text-white/95 mb-5 md:mb-9 max-w-xl md:max-w-3xl mx-auto leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] font-medium">
             {t('hero.subtitle')}
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-2 sm:gap-4 max-w-md sm:max-w-none mx-auto">
             <motion.a
               href="#calculator"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-xl bg-accent text-white font-bold text-lg shadow-[0_0_20px_rgba(15,118,110,0.4)] hover:shadow-[0_0_30px_rgba(15,118,110,0.6)] transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="px-4 py-3 sm:px-8 sm:py-4 rounded-xl bg-accent text-white font-bold text-sm sm:text-lg shadow-[0_0_20px_rgba(15,118,110,0.4)] hover:shadow-[0_0_30px_rgba(15,118,110,0.6)] transition-all flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto"
             >
-              <PackageSearch className="w-5 h-5" />
-              {t('hero.btnSourcing')}
+              <PackageSearch className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span>{t('hero.btnSourcing')}</span>
             </motion.a>
             <motion.a
               href="#calculator"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold text-lg hover:bg-white/20 transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="px-4 py-3 sm:px-8 sm:py-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold text-sm sm:text-lg hover:bg-white/20 transition-all flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto"
             >
-              <PlaneTakeoff className="w-5 h-5" />
-              {t('hero.btnShipping')}
+              <PlaneTakeoff className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span>{t('hero.btnShipping')}</span>
             </motion.a>
             <motion.a
               href="#services"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-gold font-bold text-lg hover:bg-white/20 transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="px-4 py-3 sm:px-8 sm:py-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-gold font-bold text-sm sm:text-lg hover:bg-white/20 transition-all flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto col-span-1"
             >
-              <Zap className="w-5 h-5" />
-              {t('hero.btnFastFulfillment')}
+              <Zap className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span>{t('hero.btnFastFulfillment')}</span>
             </motion.a>
             <motion.a
               href="#calculator"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-xl bg-transparent text-white/90 font-bold text-lg hover:text-white transition-colors flex items-center justify-center gap-2 w-full sm:w-auto underline underline-offset-4 decoration-white/30 hover:decoration-white"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="px-4 py-3 sm:px-8 sm:py-4 rounded-xl bg-transparent text-white/90 font-bold text-sm sm:text-lg hover:text-white transition-colors flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto underline underline-offset-4 decoration-white/30 hover:decoration-white col-span-1"
             >
-              <Calculator className="w-5 h-5" />
-              {t('hero.btnCalc')}
+              <Calculator className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span>{t('hero.btnCalc')}</span>
             </motion.a>
           </div>
         </motion.div>

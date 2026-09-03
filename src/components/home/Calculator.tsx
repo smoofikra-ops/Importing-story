@@ -170,38 +170,38 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
   };
 
   return (
-    <section id="calculator" className="py-24 relative z-10 overflow-hidden bg-secondary/5 border-y border-border">
-      <div className="container mx-auto px-4 md:px-6 relative">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            حاسبة توفير وشحن المنتجات
+    <section id="calculator" className="py-10 md:py-20 relative z-10 overflow-hidden bg-secondary/5 border-y border-border">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 relative">
+        <div className="text-center mb-6 md:mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-2 text-foreground">
+            حاسبة شحن المنتجات التقريبية
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-2">
-            احسب التكلفة أو اطلب تسعيرة لمنتجاتك بكل سهولة.
+          <p className="text-muted-foreground text-xs sm:text-base md:text-lg max-w-2xl mx-auto">
+            اعرف تكلفة شحنتك التقريبية خلال ثوانٍ.
           </p>
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <div className="glass-card rounded-3xl p-6 md:p-10 relative overflow-hidden border-2 border-accent/20 shadow-2xl">
+          <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-7 md:p-10 relative overflow-hidden border border-accent/20 shadow-xl">
             {/* Template Frame Label */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-accent text-white px-6 py-1 rounded-b-xl text-sm font-bold shadow-md z-10">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-accent text-white px-4 py-0.5 md:px-6 md:py-1 rounded-b-xl text-xs sm:text-sm font-bold shadow-md z-10">
               نموذج حاسبة الشحن
             </div>
             
             {/* Progress Bar */}
-            <div className="mb-8">
-              <div className="flex justify-between items-center mb-2">
-                <span className={`text-sm font-medium ${step >= 1 || hasCalculated || isCalculating ? 'text-accent' : 'text-muted-foreground transition-colors'}`}>البيانات</span>
-                <span className={`text-sm font-medium ${step >= 2 || hasCalculated || isCalculating ? 'text-accent' : 'text-muted-foreground transition-colors'}`}>المنتج</span>
-                <span className={`text-sm font-medium ${step >= 3 || hasCalculated || isCalculating ? 'text-accent' : 'text-muted-foreground transition-colors'}`}>التفاصيل</span>
-                <span className={`text-sm font-medium ${hasCalculated ? 'text-accent' : 'text-muted-foreground transition-colors'}`}>النتيجة</span>
+            <div className="mb-6 mt-3">
+              <div className="flex justify-between items-center mb-1.5 text-xs sm:text-sm">
+                <span className={`font-medium ${step >= 1 || hasCalculated || isCalculating ? 'text-accent' : 'text-muted-foreground'}`}>البيانات</span>
+                <span className={`font-medium ${step >= 2 || hasCalculated || isCalculating ? 'text-accent' : 'text-muted-foreground'}`}>المنتج</span>
+                <span className={`font-medium ${step >= 3 || hasCalculated || isCalculating ? 'text-accent' : 'text-muted-foreground'}`}>التفاصيل</span>
+                <span className={`font-medium ${hasCalculated ? 'text-accent' : 'text-muted-foreground'}`}>النتيجة</span>
               </div>
-              <div className="h-2 bg-secondary/20 rounded-full overflow-hidden">
+              <div className="h-1.5 md:h-2 bg-secondary/20 rounded-full overflow-hidden">
                 <motion.div 
                   className="h-full bg-gradient-to-r from-accent to-gold"
                   initial={{ width: '25%' }}
                   animate={{ width: `${((hasCalculated ? 4 : (isCalculating ? 3.5 : step)) / 4) * 100}%` }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
                 />
               </div>
             </div>
@@ -213,76 +213,74 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.05 }}
-                  className="flex flex-col items-center justify-center py-20"
+                  className="flex flex-col items-center justify-center py-12 md:py-16"
                 >
-                  <Loader2 className="w-16 h-16 text-accent animate-spin mb-6" />
-                  <h3 className="text-2xl font-bold animate-pulse text-foreground">جاري تجهيز طلبك...</h3>
+                  <Loader2 className="w-10 h-10 md:w-14 md:h-14 text-accent animate-spin mb-4" />
+                  <h3 className="text-lg md:text-xl font-bold animate-pulse text-foreground">جاري حساب التكلفة التقريبية...</h3>
                 </motion.div>
               ) : hasCalculated ? (
                 <motion.div
                   key="result"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="space-y-8"
+                  className="space-y-4 md:space-y-6"
                 >
                   <div className="text-center">
-                    <h3 className="text-3xl font-bold mb-2 text-foreground">النتيجة التقريبية</h3>
-                    <p className="text-muted-foreground">تفاصيل طلبك جاهزة للإرسال</p>
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 text-foreground">النتيجة التقريبية</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground">تفاصيل طلبك جاهزة للإرسال والمراجعة</p>
                   </div>
 
                   {formData.path === 'ready' ? (
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div className="bg-background border border-border rounded-2xl p-6 space-y-4">
-                        <div className="flex justify-between items-center border-b border-border pb-4">
+                    <div className="grid sm:grid-cols-2 gap-3 md:gap-4">
+                      <div className="bg-background border border-border rounded-xl p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
+                        <div className="flex justify-between items-center border-b border-border/60 pb-2 text-xs sm:text-sm">
                           <span className="text-muted-foreground">الوزن الفعلي الإجمالي</span>
-                          <span className="font-mono text-xl text-foreground">{totalActualWeight.toFixed(2)} KG</span>
+                          <span className="font-mono text-sm sm:text-base font-bold text-foreground">{totalActualWeight.toFixed(1)} كجم</span>
                         </div>
-                        <div className="flex justify-between items-center border-b border-border pb-4">
+                        <div className="flex justify-between items-center border-b border-border/60 pb-2 text-xs sm:text-sm">
                           <span className="text-muted-foreground">الوزن الحجمي الإجمالي</span>
-                          <span className="font-mono text-xl text-foreground">{totalVolumetricWeight.toFixed(2)} KG</span>
+                          <span className="font-mono text-sm sm:text-base font-bold text-foreground">{totalVolumetricWeight.toFixed(1)} كجم</span>
                         </div>
-                        <div className="flex justify-between items-center border-b border-border pb-4">
-                          <span className="text-muted-foreground">الوزن المعتمد للتسعير</span>
-                          <span className="font-mono text-xl font-bold text-foreground">{chargeableWeight.toFixed(2)} KG</span>
+                        <div className="flex justify-between items-center pt-1 text-xs sm:text-sm">
+                          <span className="text-foreground font-semibold">الوزن المعتمد للتسعير</span>
+                          <span className="font-mono text-sm sm:text-base font-black text-accent">{chargeableWeight.toFixed(1)} كجم</span>
                         </div>
                       </div>
 
-                      <div className="bg-accent/10 border border-accent/20 rounded-2xl p-6 flex flex-col justify-center items-center text-center">
+                      <div className="bg-accent/10 border border-accent/30 rounded-xl p-4 sm:p-5 flex flex-col justify-center items-center text-center">
                         {exceedsWeightLimit ? (
                           <>
-                            <span className="text-foreground font-medium block mb-2">تجاوز الحد الأقصى للشحن الجوي السريع</span>
-                            <div className="flex items-center justify-center gap-2 mt-2">
-                              <span className="text-xl text-accent font-bold">سيقوم فريقنا بمراجعة طلبك وإرسال أفضل حل مناسب.</span>
-                            </div>
+                            <span className="text-foreground text-xs sm:text-sm font-semibold block mb-1">تجاوز الحد الأقصى للشحن الجوي (300 كجم)</span>
+                            <span className="text-sm sm:text-base text-accent font-bold mt-1">سيقوم فريقنا بتقديم حل مخصص لشحنتك.</span>
                           </>
                         ) : (
                           <>
-                            <span className="text-foreground font-medium block mb-2">التكلفة التقديرية للشحن</span>
-                            <div className="flex items-baseline justify-center gap-2">
+                            <span className="text-xs sm:text-sm text-muted-foreground font-medium mb-1">التكلفة التقديرية للشحن</span>
+                            <div className="flex items-baseline justify-center gap-1.5 my-1">
                               <NumberCounter value={estimatedCost} />
-                              <span className="text-xl text-accent font-bold">ريال</span>
+                              <span className="text-base sm:text-xl text-accent font-bold">ريال</span>
                             </div>
-                            <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
-                              التكلفة تقديرية ولا تشمل قيمة الشراء أو الفحص أو التوصيل الداخلي. السعر النهائي يوضح في عرض السعر.
+                            <p className="text-[10px] sm:text-xs text-muted-foreground mt-2 leading-tight">
+                              تكلفة تقديرية لا تشمل الفحص أو التوصيل الداخلي. السعر النهائي يوضح في عرض السعر.
                             </p>
                           </>
                         )}
                       </div>
                     </div>
                   ) : (
-                    <div className="bg-accent/10 border border-accent/20 rounded-2xl p-10 text-center">
-                      <Search className="w-16 h-16 text-accent mx-auto mb-4" />
-                      <h4 className="text-2xl font-bold text-foreground mb-2">طلبك جاهز للمراجعة</h4>
-                      <p className="text-muted-foreground text-lg mb-6">
-                        سوف يراجع فريقنا مواصفات المنتج والكمية ويبحث عن أفضل الخيارات، ثم نرسل لك عرضًا يشمل قيمة المنتجات والخدمات والشحن.
+                    <div className="bg-accent/10 border border-accent/20 rounded-xl p-5 sm:p-8 text-center">
+                      <Search className="w-10 h-10 sm:w-14 sm:h-14 text-accent mx-auto mb-2 sm:mb-4" />
+                      <h4 className="text-lg sm:text-xl font-bold text-foreground mb-1 sm:mb-2">طلبك جاهز للمراجعة</h4>
+                      <p className="text-xs sm:text-sm md:text-base text-muted-foreground">
+                        سوف يراجع فريقنا مواصفات المنتج والكمية ويبحث عن أفضل الخيارات، ثم نرسل لك عرضًا شاملاً.
                       </p>
                     </div>
                   )}
 
-                  <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                  <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-4 pt-2">
                     <button
                       onClick={handlePrev}
-                      className="px-6 py-4 rounded-xl border border-border hover:bg-secondary/10 text-foreground transition-colors font-bold"
+                      className="px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-xl border border-border hover:bg-secondary/10 text-foreground transition-colors font-bold text-xs sm:text-base order-2 sm:order-1"
                     >
                       تعديل البيانات
                     </button>
@@ -290,7 +288,7 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                       href={getWhatsAppLink()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 px-6 py-4 rounded-xl bg-accent text-white font-bold text-lg text-center shadow-lg hover:shadow-xl transition-shadow"
+                      className="flex-1 px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl bg-accent text-white font-bold text-sm sm:text-base text-center shadow-md hover:shadow-lg transition-all order-1 sm:order-2"
                     >
                       أرسل الطلب للحصول على عرض السعر
                     </a>
@@ -302,70 +300,72 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
-                  className="space-y-8"
+                  className="space-y-4 md:space-y-6"
                 >
                   <div>
-                    <h3 className="text-xl font-bold mb-4 text-center text-foreground">وش تحتاج؟</h3>
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    <h3 className="text-base sm:text-lg font-bold mb-2.5 text-center text-foreground">وش تحتاج؟</h3>
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                       <div
                         onClick={() => setFormData({ ...formData, path: 'ready' })}
-                        className={`cursor-pointer border-2 rounded-2xl p-6 flex flex-col items-center text-center transition-all ${
+                        className={`cursor-pointer border-2 rounded-xl sm:rounded-2xl p-3 sm:p-5 flex flex-col items-center text-center transition-all ${
                           formData.path === 'ready' 
                             ? 'border-accent bg-accent/5' 
                             : 'border-border bg-background hover:border-accent/50'
                         }`}
                       >
-                        <Plane className={`w-10 h-10 mb-4 ${formData.path === 'ready' ? 'text-accent' : 'text-muted-foreground'}`} />
-                        <span className="font-bold text-lg text-foreground mb-2">لدي منتجات جاهزة</span>
-                        <span className="text-sm text-muted-foreground">أريد شحنها إلى السعودية</span>
+                        <Plane className={`w-6 h-6 sm:w-8 sm:h-8 mb-2 ${formData.path === 'ready' ? 'text-accent' : 'text-muted-foreground'}`} />
+                        <span className="font-bold text-xs sm:text-base text-foreground mb-1">لدي منتجات جاهزة</span>
+                        <span className="text-[10px] sm:text-xs text-muted-foreground">أريد شحنها إلى السعودية</span>
                       </div>
                       <div
                         onClick={() => setFormData({ ...formData, path: 'source' })}
-                        className={`cursor-pointer border-2 rounded-2xl p-6 flex flex-col items-center text-center transition-all ${
+                        className={`cursor-pointer border-2 rounded-xl sm:rounded-2xl p-3 sm:p-5 flex flex-col items-center text-center transition-all ${
                           formData.path === 'source' 
                             ? 'border-accent bg-accent/5' 
                             : 'border-border bg-background hover:border-accent/50'
                         }`}
                       >
-                        <Search className={`w-10 h-10 mb-4 ${formData.path === 'source' ? 'text-accent' : 'text-muted-foreground'}`} />
-                        <span className="font-bold text-lg text-foreground mb-2">توفير وشحن</span>
-                        <span className="text-sm text-muted-foreground">أريدكم توفرون المنتجات لي</span>
+                        <Search className={`w-6 h-6 sm:w-8 sm:h-8 mb-2 ${formData.path === 'source' ? 'text-accent' : 'text-muted-foreground'}`} />
+                        <span className="font-bold text-xs sm:text-base text-foreground mb-1">توفير وشحن</span>
+                        <span className="text-[10px] sm:text-xs text-muted-foreground">أريدكم توفرون المنتجات لي</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
-                      <label className="block text-sm font-medium mb-2 text-foreground">الاسم</label>
+                      <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">الاسم</label>
                       <input
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-foreground"
+                        className="w-full bg-background border border-border rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-foreground"
+                        placeholder="الاسم الكريم"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-2 text-foreground">رقم الجوال</label>
+                      <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">رقم الجوال</label>
                       <input
                         type="tel"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-left text-foreground"
+                        className="w-full bg-background border border-border rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-left text-foreground"
                         dir="ltr"
                         placeholder="05XXXXXXXX"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-2 text-foreground">المدينة</label>
+                    <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">المدينة</label>
                     <input
                       type="text"
                       name="city"
                       value={formData.city}
                       onChange={handleChange}
-                      className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-foreground"
+                      placeholder="الرياض، جدة، الدمام..."
+                      className="w-full bg-background border border-border rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-foreground"
                     />
                   </div>
                 </motion.div>
@@ -375,11 +375,11 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
-                  className="space-y-8"
+                  className="space-y-4 md:space-y-6"
                 >
                   <div>
-                    <label className="block text-lg font-bold mb-4 text-foreground">التصنيف</label>
-                    <div className="grid grid-cols-3 md:grid-cols-4 gap-3">
+                    <label className="block text-sm sm:text-base font-bold mb-2.5 text-foreground">التصنيف</label>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-2.5">
                       {CATEGORIES.map((cat) => {
                         const Icon = cat.icon;
                         const isSelected = formData.category === cat.id;
@@ -387,14 +387,14 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                           <div
                             key={cat.id}
                             onClick={() => setFormData({ ...formData, category: cat.id })}
-                            className={`cursor-pointer border rounded-2xl p-3 flex flex-col items-center text-center transition-all ${
+                            className={`cursor-pointer border rounded-xl p-2 sm:p-2.5 flex flex-col items-center text-center transition-all ${
                               isSelected 
                                 ? 'border-accent bg-accent/10 text-accent' 
                                 : 'border-border bg-background text-muted-foreground hover:border-accent/50 hover:text-foreground'
                             }`}
                           >
-                            <Icon className={`w-6 h-6 mb-2 ${isSelected ? 'text-accent' : 'opacity-70'}`} />
-                            <span className="text-xs font-medium">{cat.label}</span>
+                            <Icon className={`w-4 h-4 sm:w-5 sm:h-5 mb-1 ${isSelected ? 'text-accent' : 'opacity-70'}`} />
+                            <span className="text-[10px] sm:text-xs font-medium truncate w-full">{cat.label}</span>
                           </div>
                         );
                       })}
@@ -402,14 +402,14 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2 text-foreground">اسم المنتج أو وصف مختصر</label>
+                    <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">اسم المنتج أو وصف مختصر</label>
                     <input
                       type="text"
                       name="productName"
                       value={formData.productName}
                       onChange={handleChange}
-                      placeholder="مثال: أكواب ورقية مطبوعة، أجهزة كهربائية..."
-                      className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-foreground"
+                      placeholder="مثال: أكواب ورقية مطبوعة، ملابس، أجهزة..."
+                      className="w-full bg-background border border-border rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-foreground"
                     />
                   </div>
                 </motion.div>
@@ -419,85 +419,85 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
-                  className="space-y-6"
+                  className="space-y-3.5 md:space-y-5"
                 >
                   {formData.path === 'ready' ? (
                     <>
-                      <div className="bg-secondary/10 border border-border rounded-2xl p-6 mb-6">
-                        <label className="block text-sm font-medium mb-2 text-foreground">عدد الكراتين الكلي</label>
+                      <div className="bg-secondary/10 border border-border rounded-xl p-3 sm:p-4">
+                        <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">عدد الكراتين الكلي</label>
                         <input
                           type="number"
                           name="cartons"
                           min="1"
                           value={formData.cartons}
                           onChange={handleChange}
-                          className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-xl font-mono text-foreground"
-                          placeholder="مثال: 10"
+                          className="w-full bg-background border border-border rounded-xl px-3 py-2 text-base font-mono text-foreground focus:outline-none focus:border-accent"
+                          placeholder="مثال: 5"
                         />
                       </div>
 
-                      <div className="grid md:grid-cols-3 gap-4">
+                      {/* 2-by-2 related dimension fields as requested: [الطول] [العرض] & [الارتفاع] [الوزن] */}
+                      <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                         <div>
-                          <label className="block text-sm font-medium mb-2 text-foreground">طول الكرتون (سم)</label>
-                          <input type="number" name="length" min="1" value={formData.length} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all font-mono text-foreground" placeholder="L" />
+                          <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">الطول (سم)</label>
+                          <input type="number" name="length" min="1" value={formData.length} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-foreground focus:outline-none focus:border-accent" placeholder="L" />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium mb-2 text-foreground">عرض الكرتون (سم)</label>
-                          <input type="number" name="width" min="1" value={formData.width} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all font-mono text-foreground" placeholder="W" />
+                          <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">العرض (سم)</label>
+                          <input type="number" name="width" min="1" value={formData.width} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-foreground focus:outline-none focus:border-accent" placeholder="W" />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium mb-2 text-foreground">الارتفاع (سم)</label>
-                          <input type="number" name="height" min="1" value={formData.height} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all font-mono text-foreground" placeholder="H" />
+                          <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">الارتفاع (سم)</label>
+                          <input type="number" name="height" min="1" value={formData.height} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-foreground focus:outline-none focus:border-accent" placeholder="H" />
                         </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium mb-2 text-foreground">الوزن الفعلي للكرتون الواحد (كجم)</label>
-                        <input type="number" name="weightPerCarton" min="0.1" step="0.1" value={formData.weightPerCarton} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all font-mono text-foreground" placeholder="مثال: 15" />
+                        <div>
+                          <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">الوزن للكرتون (كجم)</label>
+                          <input type="number" name="weightPerCarton" min="0.1" step="0.1" value={formData.weightPerCarton} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-foreground focus:outline-none focus:border-accent" placeholder="مثال: 12" />
+                        </div>
                       </div>
                       
-                      <div className="grid md:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                         <div>
-                          <label className="block text-sm font-medium mb-2 text-foreground">هل المنتجات جاهزة بالكامل؟</label>
-                          <select name="isReady" value={formData.isReady} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-foreground">
-                            <option value="yes">نعم، جاهزة للشحن</option>
-                            <option value="no">لا، ما زالت قيد التجهيز</option>
+                          <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">جاهزية المنتجات</label>
+                          <select name="isReady" value={formData.isReady} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-2 py-2 text-xs sm:text-sm focus:outline-none focus:border-accent text-foreground">
+                            <option value="yes">جاهزة للشحن</option>
+                            <option value="no">قيد التجهيز</option>
                           </select>
                         </div>
                         <div>
-                          <label className="block text-sm font-medium mb-2 text-foreground">مدينة المورد (إن عرفت)</label>
-                          <input type="text" name="supplierCity" value={formData.supplierCity} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-foreground" placeholder="Guangzhou, Shenzhen..." />
+                          <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">مدينة المورد (اختياري)</label>
+                          <input type="text" name="supplierCity" value={formData.supplierCity} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-accent text-foreground" placeholder="Guangzhou, Yiwu..." />
                         </div>
                       </div>
                     </>
                   ) : (
                     <>
-                      <div className="grid md:grid-cols-2 gap-6">
+                      <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                         <div>
-                          <label className="block text-sm font-medium mb-2 text-foreground">الكمية المطلوبة</label>
-                          <input type="text" name="quantity" value={formData.quantity} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-foreground" placeholder="مثال: 500 حبة، 2 طن..." />
+                          <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">الكمية المطلوبة</label>
+                          <input type="text" name="quantity" value={formData.quantity} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-accent text-foreground" placeholder="مثال: 500 حبة" />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium mb-2 text-foreground">الميزانية التقريبية</label>
-                          <input type="text" name="budget" value={formData.budget} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-foreground" placeholder="مثال: 10,000 ريال" />
+                          <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">الميزانية التقريبية</label>
+                          <input type="text" name="budget" value={formData.budget} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-accent text-foreground" placeholder="مثال: 10,000 ريال" />
                         </div>
                       </div>
                       
                       <div>
-                        <label className="block text-sm font-medium mb-2 text-foreground">المواصفات المطلوبة</label>
-                        <textarea name="specs" value={formData.specs} onChange={handleChange} rows={3} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-foreground resize-none" placeholder="اكتب أي مواصفات فنية أو تفاصيل هامة..." />
+                        <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">المواصفات المطلوبة</label>
+                        <textarea name="specs" value={formData.specs} onChange={handleChange} rows={2} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-accent text-foreground resize-none" placeholder="اكتب المواصفات الفنية أو التفاصيل..." />
                       </div>
                       
                       <div>
-                        <label className="block text-sm font-medium mb-2 text-foreground">رابط لمنتج مشابه (اختياري)</label>
-                        <input type="url" name="link" value={formData.link} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-foreground text-left" dir="ltr" placeholder="https://..." />
+                        <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">رابط لمنتج مشابه (اختياري)</label>
+                        <input type="url" name="link" value={formData.link} onChange={handleChange} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-accent text-foreground text-left" dir="ltr" placeholder="https://..." />
                       </div>
                     </>
                   )}
                   
                   <div>
-                    <label className="block text-sm font-medium mb-2 text-foreground">ملاحظات إضافية</label>
-                    <textarea name="notes" value={formData.notes} onChange={handleChange} rows={2} className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-accent text-foreground resize-none" placeholder="أي تفاصيل أخرى..." />
+                    <label className="block text-xs sm:text-sm font-medium mb-1 text-foreground">ملاحظات إضافية</label>
+                    <textarea name="notes" value={formData.notes} onChange={handleChange} rows={2} className="w-full bg-background border border-border rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-accent text-foreground resize-none" placeholder="أي تفاصيل أخرى ترغب بإضافتها..." />
                   </div>
                 </motion.div>
               )}
@@ -505,27 +505,27 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
 
             {/* Navigation Buttons */}
             {!hasCalculated && !isCalculating && (
-              <div className="flex justify-between mt-10 pt-6 border-t border-border">
+              <div className="flex justify-between mt-6 pt-4 border-t border-border">
                 <button
                   onClick={handlePrev}
-                  className={`flex items-center gap-2 px-6 py-3 rounded-xl font-medium transition-colors ${
+                  className={`flex items-center gap-1.5 px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl font-medium transition-colors text-xs sm:text-sm ${
                     step === 1 ? 'opacity-0 pointer-events-none' : 'hover:bg-secondary/10 text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  <ChevronRight className="w-5 h-5" />
+                  <ChevronRight className="w-4 h-4" />
                   السابق
                 </button>
                 <button
                   onClick={handleNext}
                   disabled={!canProceed()}
-                  className={`flex items-center gap-2 px-8 py-3 rounded-xl font-bold transition-all ${
+                  className={`flex items-center gap-1.5 px-5 py-2 sm:px-8 sm:py-2.5 rounded-xl font-bold transition-all text-xs sm:text-sm ${
                     canProceed() 
-                      ? 'bg-accent text-white hover:bg-accent/90' 
+                      ? 'bg-accent text-white hover:bg-accent/90 shadow-sm' 
                       : 'bg-secondary/20 text-muted-foreground cursor-not-allowed'
                   }`}
                 >
                   {step === 3 ? (formData.path === 'ready' ? 'احسب التكلفة' : 'إنهاء الطلب') : 'التالي'}
-                  {step !== 3 && <ChevronLeft className="w-5 h-5" />}
+                  {step !== 3 && <ChevronLeft className="w-4 h-4" />}
                 </button>
               </div>
             )}

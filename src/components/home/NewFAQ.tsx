@@ -1,64 +1,119 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Minus } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 export default function NewFAQ() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   const faqs = [
-    { q: "كم تستغرق عملية الشحن الجوي؟", a: "تستغرق عادة عملية الشحن الجوي من 3 إلى 7 أيام عمل من لحظة استلام البضاعة في مستودعنا بالصين وحتى وصولها إلى الرياض." },
-    { q: "كيف يتم احتساب تكلفة الشحن؟", a: "يتم احتساب التكلفة بناءً على الوزن الفعلي أو الحجمي (أيهما أكبر)، بالإضافة إلى أي خدمات أخرى مثل الفحص والتغليف الخاص." },
-    { q: "ما الفرق بين الوزن الفعلي والوزن الحجمي؟", a: "الوزن الفعلي هو وزن الشحنة على الميزان، بينما الوزن الحجمي يعتمد على أبعاد الكرتون (الطول × العرض × الارتفاع). شركات الطيران تعتمد القيمة الأعلى بينهما." },
-    { q: "هل يمكنكم شراء البضاعة نيابة عني؟", a: "نعم، نقدم خدمة الشراء نيابة عنك وتولي كافة عمليات التفاوض والدفع للموردين لضمان حقوقك." },
-    { q: "هل أستطيع شحن منتجات جاهزة لدى موردي؟", a: "بالتأكيد، يمكنك الطلب من المورد إرسال البضاعة مباشرة إلى مستودعاتنا في الصين وسنتولى فحصها وشحنها إليك." },
-    { q: "هل توفرون فحص جودة؟", a: "نعم، نوفر خدمة فحص الجودة وتصوير المنتجات للتأكد من مطابقتها للمواصفات المطلوبة قبل شحنها من الصين." },
-    { q: "هل يوجد مكتب لكم في الصين؟", a: "نعم، لدينا فريق متكامل يعمل في مدينة قوانزو بالصين لتمثيل عملائنا وإدارة الشحنات." },
-    { q: "كيف أستلم شحنتي داخل الرياض؟", a: "بمجرد وصول الشحنة، يمكنك استلامها من مستودعنا الرئيسي في حي السلي بالرياض." },
-    { q: "هل يمكن شحنها خارج الرياض؟", a: "نعم، يمكننا ترتيب الشحن الداخلي من مستودعنا بالرياض إلى أي مدينة داخل المملكة." },
-    { q: "ما المنتجات التي يمكن استيرادها؟", a: "نستورد معظم المنتجات التجارية المسموحة، وننصح دائماً بالتحقق من متطلبات الجمارك السعودية قبل إتمام الشراء." }
+    { q: "كم تستغرق عملية الشحن الجوي؟", a: "تستغرق عادة عملية الشحن الجوي من 5 إلى 12 يوم عمل من لحظة استلام البضاعة في مستودعنا بالصين واعتماد بياناتها وحتى وصولها إلى الرياض." },
+    { q: "كيف يتم احتساب تكلفة الشحن؟", a: "يتم احتساب التكلفة بناءً على الوزن المعتمد (الأعلى بين الوزن الفعلي والوزن الحجمي)، بالإضافة إلى أي خدمات إضافية كالفحص الخاص." },
+    { q: "ما الفرق بين الوزن الفعلي والحجمي؟", a: "الوزن الفعلي هو قراءة الميزان، بينما الحجمي يحسب من أبعاد الكرتون (الطول × العرض × الارتفاع ÷ 5000). وتعتمد خطوط الطيران القيمة الأكبر." },
+    { q: "هل يمكنكم شراء البضاعة نيابة عني؟", a: "نعم، نقدم خدمة توفير المنتجات والتفاوض مع المصانع المعتمدة وتحويل الأموال لضمان أمان تجارتك." },
+    { q: "هل أستطيع شحن بضاعة جاهزة لدى موردي؟", a: "بالتأكيد، توجه المورد لتسليم البضاعة لمستودعنا في قوانزو بالصين، ونتولى فحصها وشحنها وتسليمها لك." },
+    { q: "هل توفرون فحص جودة قبل الشحن؟", a: "نعم، نوفر فحصاً ظاهرياً وتأكيداً للمواصفات مع تصوير المنتجات قبل انطلاق الشحنة للتأكد من مطابقتها." },
+    { q: "هل يوجد لكم فريق في الصين؟", a: "نعم، لدينا فريق عمل ميداني متواجد في مدينة قوانزو الصينية لإدارة الاستلام والمتابعة والتنسيق اليومي." },
+    { q: "كيف أستلم شحنتي في الرياض؟", a: "عند وصول الشحنة وجاهزيتها، يمكنك استلامها مباشرة من مستودعنا المعتمد في الرياض أو طلب توصيلها." },
+    { q: "هل يمكن الشحن لمدن خارج الرياض؟", a: "نعم، بعد وصول الشحنة للرياض نوفر خيار التوصيل الداخلي السريع إلى كافة مناطق ومدن المملكة." },
+    { q: "ما المنتجات المسموح استيرادها؟", a: "نستورد كافة البضائع التجارية المسموح بها نظاماً وفق لوائح هيئة الزكاة والضريبة والجمارك السعودية." }
   ];
 
+  const col1 = faqs.slice(0, 5);
+  const col2 = faqs.slice(5, 10);
+
+  const toggle = (index: number) => {
+    setOpenIdx(openIdx === index ? null : index);
+  };
+
   return (
-    <section id="faq" className="py-16 relative z-10 bg-transparent">
-      <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold mb-3">الأسئلة الشائعة</h2>
+    <section id="faq" className="py-12 md:py-20 relative z-10 bg-background">
+      <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 text-foreground">الأسئلة الشائعة</h2>
+          <p className="text-xs sm:text-sm md:text-base text-muted-foreground">إجابات واضحة ومباشرة لأكثر الأسئلة تكراراً لدى التجار</p>
         </div>
-        <div className="space-y-3">
-          {faqs.map((faq, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="glass-card rounded-xl overflow-hidden transition-all duration-300 hover:border-accent/30"
-            >
-              <button
-                onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
-                className="w-full px-5 py-4 flex items-center justify-between text-right"
-              >
-                <span className="font-bold text-base md:text-lg">{faq.q}</span>
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors shrink-0 ${openIdx === idx ? 'bg-accent text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white'}`}>
-                  {openIdx === idx ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                </div>
-              </button>
-              
-              <AnimatePresence>
-                {openIdx === idx && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2, ease: "easeInOut" }}
+
+        {/* Desktop: 2-column layout. Mobile: single-column accordion */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3.5 md:gap-4 items-start">
+          {/* Column 1 */}
+          <div className="space-y-2.5 sm:space-y-3.5">
+            {col1.map((faq, idx) => {
+              const actualIdx = idx;
+              const isOpen = openIdx === actualIdx;
+              return (
+                <div
+                  key={actualIdx}
+                  className="glass-card rounded-xl overflow-hidden border border-border/70 hover:border-accent/40 transition-all duration-200"
+                >
+                  <button
+                    onClick={() => toggle(actualIdx)}
+                    className="w-full px-3.5 sm:px-4 py-3 flex items-center justify-between text-right gap-2 select-none"
+                    aria-expanded={isOpen}
                   >
-                    <div className="px-5 pb-4 text-sm md:text-base text-muted-foreground leading-relaxed">
-                      {faq.a}
+                    <span className="font-bold text-xs sm:text-sm md:text-base text-foreground leading-snug">{faq.q}</span>
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform shrink-0 ${isOpen ? 'bg-accent/15 text-accent rotate-180' : 'bg-secondary/40 text-muted-foreground'}`}>
+                      <ChevronDown className="w-3.5 h-3.5" />
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+                  </button>
+                  
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: "easeInOut" }}
+                      >
+                        <div className="px-3.5 sm:px-4 pb-3 pt-0 text-[11px] sm:text-xs md:text-sm text-muted-foreground leading-relaxed border-t border-border/40">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Column 2 */}
+          <div className="space-y-2.5 sm:space-y-3.5">
+            {col2.map((faq, idx) => {
+              const actualIdx = idx + 5;
+              const isOpen = openIdx === actualIdx;
+              return (
+                <div
+                  key={actualIdx}
+                  className="glass-card rounded-xl overflow-hidden border border-border/70 hover:border-accent/40 transition-all duration-200"
+                >
+                  <button
+                    onClick={() => toggle(actualIdx)}
+                    className="w-full px-3.5 sm:px-4 py-3 flex items-center justify-between text-right gap-2 select-none"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="font-bold text-xs sm:text-sm md:text-base text-foreground leading-snug">{faq.q}</span>
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform shrink-0 ${isOpen ? 'bg-accent/15 text-accent rotate-180' : 'bg-secondary/40 text-muted-foreground'}`}>
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </div>
+                  </button>
+                  
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: "easeInOut" }}
+                      >
+                        <div className="px-3.5 sm:px-4 pb-3 pt-0 text-[11px] sm:text-xs md:text-sm text-muted-foreground leading-relaxed border-t border-border/40">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

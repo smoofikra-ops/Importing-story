@@ -35,30 +35,29 @@ export default function TrustIndicators() {
   ];
 
   return (
-    <section className="py-16 border-y border-slate-200 dark:border-white/5 bg-secondary/5">
+    <section className="py-10 md:py-16 border-y border-border/80 bg-secondary/5">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-4 md:grid-cols-4 gap-2 md:gap-6 max-w-6xl mx-auto overflow-x-auto pb-4 md:pb-0 scrollbar-hide" >
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6 max-w-5xl mx-auto">
           {metrics.map((metric, idx) => {
             const Icon = metric.icon;
             return (
               <motion.div 
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="glass-card p-4 md:p-8 rounded-[1.5rem] md:rounded-3xl text-center flex flex-col items-center justify-center relative overflow-hidden min-w-[120px] md:min-w-0"
+                transition={{ delay: idx * 0.05 }}
+                className="glass-card p-3 sm:p-5 md:p-7 rounded-xl sm:rounded-2xl md:rounded-3xl text-center flex flex-col items-center justify-center relative overflow-hidden border border-border/70"
               >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-gold opacity-50" />
-                <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-accent/10 flex items-center justify-center text-accent mb-3 md:mb-4 shrink-0">
-                  <Icon className="w-5 h-5 md:w-7 md:h-7" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent mb-2 sm:mb-3 shrink-0">
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
                 </div>
-                <p className="text-xl md:text-5xl font-bold text-accent mb-1 md:mb-2 leading-none">
+                <p className="text-xl sm:text-2xl md:text-4xl font-bold text-accent mb-0.5 sm:mb-1 leading-none">
                   <CountUp end={metric.value} suffix={metric.suffix} />
                 </p>
-                <p className="text-[10px] md:text-base text-muted-foreground font-semibold leading-tight">{metric.label}</p>
+                <p className="text-[11px] sm:text-xs md:text-sm text-muted-foreground font-semibold leading-tight">{metric.label}</p>
               </motion.div>
-            )
+            );
           })}
         </div>
       </div>
