@@ -199,14 +199,14 @@ html[dir="rtl"] .animate-marquee-slow {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-to-left 55s linear infinite;
+  animation: marquee-to-left 32s linear infinite;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-to-right 55s linear infinite;
+  animation: marquee-to-right 32s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

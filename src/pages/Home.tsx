@@ -19,7 +19,7 @@ export default function Home() {
   const [challengeExitProgress, setChallengeExitProgress] = useState<number>(0);
 
   return (
-    <div className="relative flex flex-col w-full bg-background overflow-hidden selection:bg-accent/20">
+    <div className="relative flex flex-col w-full bg-background overflow-x-clip selection:bg-accent/20">
       {/* Visual Journey Progress Indicator */}
       <StoryProgressIndicator />
 
@@ -51,7 +51,9 @@ export default function Home() {
         <TrustIndicators />
         
         <Testimonials />
-        <PremiumDivider />
+        <div className="hidden md:block">
+          <PremiumDivider />
+        </div>
 
         <FAQ />
         <PremiumDivider />

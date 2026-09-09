@@ -107,16 +107,18 @@ export default function CircularCardRail<T>({
     return list;
   }, [items, repetitions, itemKey]);
 
-  // Initialize offset so the rail has ample cards on both sides
+  // Initialize offset so the rail has ample cards on both sides and centers the active card
   useEffect(() => {
     if (singleSetWidth > 0) {
-      // Start in the middle of buffer
-      offsetRef.current = -2 * singleSetWidth;
+      const initialShift = containerWidth > 0 && measuredCardWidth > 0
+        ? (containerWidth - measuredCardWidth) / 2
+        : 0;
+      offsetRef.current = -2 * singleSetWidth + initialShift;
       if (railRef.current) {
         railRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
       }
     }
-  }, [singleSetWidth]);
+  }, [singleSetWidth, containerWidth, measuredCardWidth]);
 
   // Target speed update when prop changes or hover changes
   useEffect(() => {
@@ -157,6 +159,9 @@ export default function CircularCardRail<T>({
       currentSpeedRef.current += (targetSpeedRef.current - currentSpeedRef.current) * Math.min(1, dt * 5);
 
       const movePx = currentSpeedRef.current * dt;
+      const initialShift = containerWidth > 0 && measuredCardWidth > 0 
+        ? (containerWidth - measuredCardWidth) / 2 
+        : 0;
 
       if (direction === 'left') {
         // Moving leftwards
@@ -164,7 +169,7 @@ export default function CircularCardRail<T>({
 
         // When offset goes beyond 3 full sets, wrap back by 1 full set
         // Adding singleSetWidth causes zero visual jump because the sets are identical!
-        if (offsetRef.current <= -3 * singleSetWidth) {
+        if (offsetRef.current <= -3 * singleSetWidth + initialShift) {
           offsetRef.current += singleSetWidth;
         }
       } else {
@@ -172,7 +177,7 @@ export default function CircularCardRail<T>({
         offsetRef.current += movePx;
 
         // When offset approaches the left edge, wrap back by 1 full set
-        if (offsetRef.current >= -1 * singleSetWidth) {
+        if (offsetRef.current >= -1 * singleSetWidth + initialShift) {
           offsetRef.current -= singleSetWidth;
         }
       }
@@ -182,7 +187,7 @@ export default function CircularCardRail<T>({
 
         // Mobile & Desktop depth scaling based on viewport center:
         // Cards near center: scale(1), opacity(1)
-        // Cards near edges: scale(0.965-0.98), opacity(0.78-0.9)
+        // Cards near edges: scale(0.975), opacity(0.85)
         if (containerWidth > 0 && measuredCardWidth > 0) {
           const containerCenter = containerWidth / 2;
           const cardTotalWidth = measuredCardWidth + gap;
@@ -196,9 +201,9 @@ export default function CircularCardRail<T>({
             const distFromCenter = Math.abs(cardCenter - containerCenter);
             const normDist = Math.min(1, distFromCenter / (containerWidth / 2));
 
-            // Apply scale & opacity
-            const scale = 1 - normDist * 0.035;
-            const opacity = 1 - normDist * 0.20;
+            // Apply subtle scale & opacity
+            const scale = 1 - normDist * 0.025;
+            const opacity = 1 - normDist * 0.15;
 
             // Direct style mutation for performance without DOM reflow
             child.style.transform = `scale(${scale})`;
@@ -229,8 +234,8 @@ export default function CircularCardRail<T>({
       dir="ltr" // Use LTR for uniform mathematical translate3d coordinates
     >
       {/* Soft edge gradient masks */}
-      <div className="absolute inset-y-0 left-0 w-8 sm:w-16 md:w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-8 sm:w-16 md:w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 left-0 w-4 sm:w-16 md:w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-4 sm:w-16 md:w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
       {/* Hidden card to measure actual rendered card width */}
       <div className="absolute top-0 left-0 -z-50 opacity-0 pointer-events-none" aria-hidden="true">

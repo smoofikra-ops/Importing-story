@@ -13,23 +13,23 @@ export default function Testimonials() {
 
   return (
     <section className="py-12 md:py-20 relative z-10 overflow-hidden bg-transparent" dir="rtl">
-      <div className="container mx-auto px-4 md:px-6 mb-8 md:mb-12 text-center">
+      <div className="container mx-auto px-4 md:px-6 mb-6 md:mb-12 text-center">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-3 text-foreground tracking-tight">آراء العملاء</h2>
         <p className="text-base sm:text-lg md:text-xl text-muted-foreground">
           آراء نفخر بها من شركاء نجاحنا في التجارة والاستيراد
         </p>
       </div>
 
-      <div className="py-2">
+      <div className="py-0 sm:py-2 px-[11vw] sm:px-0">
         <InfiniteMarquee
           items={reviews}
           direction="left"
           speed={32}
-          gap="gap-3 sm:gap-4 md:gap-6"
+          gap="gap-4"
           pauseOnHover={true}
           renderItem={(review, idx) => (
             <TiltCard key={`testimonial-${idx}`} maxTilt={2}>
-              <div className="w-[47vw] min-w-[170px] max-w-[260px] sm:w-[320px] md:w-[380px] shrink-0 glass-card p-4 sm:p-6 md:p-7 rounded-2xl flex flex-col justify-between min-h-[190px] sm:min-h-[220px] text-right border border-border/80 bg-white/95 shadow-sm">
+              <div className="w-[78vw] sm:w-[320px] md:w-[380px] shrink-0 glass-card p-4 sm:p-6 md:p-7 rounded-2xl flex flex-col justify-between min-h-[190px] sm:min-h-[220px] text-right border border-border/80 bg-white/95 shadow-sm">
                 <div>
                   <div className="flex justify-between items-start mb-2.5 sm:mb-3">
                     <span className="text-[10px] sm:text-xs bg-accent/10 text-accent px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full font-semibold border border-accent/20">

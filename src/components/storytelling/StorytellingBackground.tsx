@@ -220,7 +220,7 @@ export default function StorytellingBackground({ enableSeaFreight = false }: Sto
           LAYER 1: AMBIENT CONTRAST GRADIENTS (Warm Light Base with Subtle Depth)
           ========================================================================= */}
       <div 
-        className="absolute inset-0 transition-transform duration-100 ease-out will-change-transform"
+        className="absolute inset-0 will-change-transform"
         style={{
           transform: prefersReduced ? 'none' : `scale(${bgScale})`,
           transformOrigin: '50% 50%'

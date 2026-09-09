@@ -21,7 +21,7 @@ export default function FloatingButtons() {
 
   return (
     <div 
-      className="fixed bottom-6 right-6 z-50 flex flex-col gap-3 transition-all duration-300 ease-out origin-bottom-right"
+      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col gap-2.5 md:gap-3 transition-all duration-300 ease-out origin-bottom-right"
       style={{
         transform: isChapterActive ? 'scale(0.88)' : 'scale(1)',
         opacity: isChapterActive ? 0.55 : 1,
@@ -32,9 +32,9 @@ export default function FloatingButtons() {
         whileHover={{ scale: 1.08, y: -2 }}
         whileTap={{ scale: 0.96 }}
         aria-label="اتصل بنا"
-        className="w-12 h-12 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 flex items-center justify-center text-accent transition-all shadow-[0_8px_20px_rgba(15,23,42,0.12)] hover:bg-accent hover:text-white"
+        className="w-[44px] h-[44px] md:w-12 md:h-12 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 flex items-center justify-center text-accent transition-all shadow-[0_8px_20px_rgba(15,23,42,0.12)] hover:bg-accent hover:text-white"
       >
-        <Phone className="w-5 h-5" />
+        <Phone className="w-4.5 h-4.5 md:w-5 md:h-5" />
       </motion.a>
       
       <motion.a
@@ -44,9 +44,9 @@ export default function FloatingButtons() {
         whileHover={{ scale: 1.08, y: -2 }}
         whileTap={{ scale: 0.96 }}
         aria-label="تواصل عبر واتساب"
-        className="w-12 h-12 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 flex items-center justify-center text-[#25D366] transition-all shadow-[0_8px_20px_rgba(15,23,42,0.12)] hover:bg-[#25D366] hover:text-white"
+        className="w-[44px] h-[44px] md:w-12 md:h-12 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 flex items-center justify-center text-[#25D366] transition-all shadow-[0_8px_20px_rgba(15,23,42,0.12)] hover:bg-[#25D366] hover:text-white"
       >
-        <MessageCircle className="w-5 h-5" />
+        <MessageCircle className="w-4.5 h-4.5 md:w-5 md:h-5" />
       </motion.a>
     </div>
   );

@@ -125,10 +125,6 @@ export default function NewHero() {
               background: 'radial-gradient(ellipse at center, rgba(6, 12, 22, 0.58) 0%, rgba(6, 12, 22, 0.28) 65%, transparent 100%)',
             }}
           />
-
-          <div className="inline-block px-3.5 py-1 md:px-4 md:py-1.5 rounded-full bg-slate-900/80 backdrop-blur-sm border border-white/25 text-white text-xs md:text-sm font-semibold mb-3 md:mb-6 shadow-sm">
-            {t('hero.badge')}
-          </div>
           
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-3 md:mb-5 tracking-tight text-white leading-[1.25] drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
             {t('hero.title1')} <br />

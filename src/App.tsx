@@ -28,10 +28,10 @@ export default function App() {
     <Router>
       <MouseGlow />
       <FloatingButtons />
-      <div className="min-h-screen flex flex-col bg-background text-foreground font-sans relative z-0 transition-colors duration-500">
+      <div className="min-h-screen flex flex-col bg-background text-foreground relative z-0 transition-colors duration-500">
         <AnnouncementBanner />
         <Navbar />
-        <main className="flex-1">
+        <main className="flex-1 pb-28 md:pb-0">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/tracking" element={<Tracking />} />

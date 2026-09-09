@@ -79,14 +79,14 @@ export default function Portfolio({ enterProgress }: PortfolioProps) {
   return (
     <section 
       id="portfolio" 
-      className="pt-6 pb-12 sm:pt-10 sm:pb-16 md:pt-16 md:pb-24 relative z-10 overflow-hidden bg-transparent transition-all duration-100 ease-out will-change-transform"
+      className="py-12 md:pt-16 md:pb-24 relative z-10 overflow-hidden bg-transparent transition-all duration-100 ease-out will-change-transform"
       style={{
         opacity: enterOpacity,
         transform: `translateY(${enterTranslateY}px)`
       }}
     >
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-8 md:mb-14">
+        <div className="text-center mb-6 md:mb-14">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-3 text-foreground tracking-tight">كيف نعمل؟</h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed">
             رحلة شحنتك تمر بـ 7 مراحل مدروسة لضمان وصولها بأمان من المصدر حتى بابك
@@ -94,19 +94,19 @@ export default function Portfolio({ enterProgress }: PortfolioProps) {
         </div>
       </div>
 
-      {/* Infinite Marquee: Showing 2-2.5 cards on mobile (44-48vw) with brisk 36px/s motion */}
-      <div className="py-2" dir="rtl">
+      {/* Infinite Marquee: 78vw cards on mobile with 16px gaps and centered horizontal padding */}
+      <div className="py-0 sm:py-2 px-[11vw] sm:px-0" dir="rtl">
         <InfiniteMarquee
           items={steps}
           direction="left"
-          speed={36}
-          gap="gap-3 sm:gap-4 md:gap-5"
+          speed={32}
+          gap="gap-4"
           pauseOnHover={true}
           renderItem={(item) => (
             <TiltCard key={`step-${item.id}`} maxTilt={2.5}>
               <div
                 onClick={() => setSelectedItem(item)}
-                className="w-[46vw] min-w-[165px] max-w-[240px] sm:w-[240px] md:w-[290px] shrink-0 h-[180px] sm:h-[210px] md:h-[240px] rounded-2xl overflow-hidden relative cursor-pointer group glass-card shadow-md transition-all duration-300"
+                className="w-[78vw] sm:w-[240px] md:w-[290px] shrink-0 h-[190px] sm:h-[210px] md:h-[240px] rounded-2xl overflow-hidden relative cursor-pointer group glass-card shadow-md transition-all duration-300"
               >
                 {/* Background photo */}
                 <div 

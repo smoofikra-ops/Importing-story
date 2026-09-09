@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PackageCheck, Factory, MapPin, Smile, TrendingUp } from 'lucide-react';
+import { useScrollStepper } from '../../hooks/useScrollStepper';
 
 interface MetricItem {
   id: number;
@@ -46,135 +47,153 @@ const METRICS: MetricItem[] = [
 ];
 
 export default function TrustIndicators() {
-  const containerRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const [activeStep, setActiveStep] = useState<number>(0);
-  const [displayNumber, setDisplayNumber] = useState<number>(500);
-  const [progress, setProgress] = useState<number>(0);
+  const stickyRef = useRef<HTMLDivElement>(null);
 
-  const prevStepRef = useRef<number>(0);
-  const animFrameRef = useRef<number | null>(null);
+  // isReducedMotion must be React state set once from matchMedia in its own effect
+  const [isReducedMotion, setIsReducedMotion] = useState<boolean>(false);
 
-  // Scroll step controller: 0.00-0.25 (Stat 1), 0.25-0.50 (Stat 2), 0.50-0.75 (Stat 3), 0.75-1.00 (Stat 4)
   useEffect(() => {
-    let ticking = false;
+    if (typeof window === 'undefined') return;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setIsReducedMotion(mediaQuery.matches);
 
-    const measureScroll = () => {
-      if (!containerRef.current || !stageRef.current) return;
-      const containerRect = containerRef.current.getBoundingClientRect();
-      const stageRect = stageRef.current.getBoundingClientRect();
-
-      const stickyTop = window.innerHeight * 0.12;
-      const scrollableDistance = containerRect.height - stageRect.height;
-
-      if (scrollableDistance <= 0) return;
-
-      const scrolled = stickyTop - containerRect.top;
-      const rawProgress = scrolled / scrollableDistance;
-      const clamped = Math.max(0, Math.min(1, rawProgress));
-
-      setProgress(clamped);
-
-      // Map progress to 4 discrete steps
-      let step = 0;
-      if (clamped < 0.25) {
-        step = 0;
-      } else if (clamped < 0.50) {
-        step = 1;
-      } else if (clamped < 0.75) {
-        step = 2;
-      } else {
-        step = 3;
-      }
-
-      setActiveStep(step);
+    const onChange = (e: MediaQueryListEvent) => {
+      setIsReducedMotion(e.matches);
     };
 
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          measureScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-    measureScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
   }, []);
 
-  // Number rolling effect: 450ms max duration, cancels/finishes immediately if user scrolls quickly
-  useEffect(() => {
-    const target = METRICS[activeStep].value;
+  // 4 steps: 500+ shipments, 120+ suppliers, 15+ cities, 98% satisfaction.
+  // One gesture per milestone, release only after the fourth.
+  const { index: activeStep } = useScrollStepper({
+    steps: 4,
+    ref: stickyRef,
+  });
 
-    if (animFrameRef.current) {
+  const [displayNumber, setDisplayNumber] = useState<number>(0);
+  const animFrameRef = useRef<number | null>(null);
+
+  // Number animation: keyed to active step, resets to 0 and animates 0 to target over 450ms with ease-out
+  useEffect(() => {
+    // 1. Cancel any currently running animation frame
+    if (animFrameRef.current !== null) {
       cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
     }
 
+    // 2. Read target from active milestone (METRICS is a module-level constant)
+    const targetVal = METRICS[activeStep]?.value ?? 0;
+
+    if (isReducedMotion) {
+      setDisplayNumber(targetVal);
+      return;
+    }
+
+    // 3. Reset displayed value to 0 on step change
+    setDisplayNumber(0);
+
+    // 4. Animate 0 to target over 450ms with ease-out curve
     const startTime = performance.now();
     const duration = 450; // 450ms max
 
     const animateNumber = (currentTime: number) => {
       const elapsed = currentTime - startTime;
       const progressFraction = Math.min(1, elapsed / duration);
-      // Ease out cubic
+      // Ease out cubic (no overshoot): 1 - (1 - t)^3
       const easeProgress = 1 - Math.pow(1 - progressFraction, 3);
-      const currentVal = Math.round(easeProgress * target);
-
-      setDisplayNumber(currentVal);
+      const currentVal = Math.round(targetVal * easeProgress);
 
       if (progressFraction < 1) {
+        setDisplayNumber(currentVal);
         animFrameRef.current = requestAnimationFrame(animateNumber);
       } else {
-        setDisplayNumber(target);
+        // 5. Final frame sets exact target value: 500, 120, 15, 98
+        setDisplayNumber(targetVal);
+        animFrameRef.current = null;
       }
     };
 
     animFrameRef.current = requestAnimationFrame(animateNumber);
 
     return () => {
-      if (animFrameRef.current) {
+      if (animFrameRef.current !== null) {
         cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
       }
     };
-  }, [activeStep]);
+  }, [activeStep, isReducedMotion]);
+
+  // Reduced motion accessible fallback
+  if (isReducedMotion) {
+    return (
+      <section id="stats-story" className="relative w-full py-12 px-4 sm:px-6 max-w-4xl mx-auto" dir="rtl">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs sm:text-sm font-semibold mb-3">
+            <TrendingUp className="w-3.5 h-3.5 text-accent" />
+            <span>أرقام وإنجازات نمو تاجر</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight mb-2">
+            أرقام تعكس ثقة التجار بنا
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            استعراض مسيرة إنجازاتنا بالأرقام والنتائج المثبتة
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {METRICS.map((metric, idx) => {
+            const ItemIcon = metric.icon;
+            return (
+              <div 
+                key={`reduced-metric-${idx}`}
+                className="p-6 rounded-2xl bg-white/95 border border-border/80 shadow-sm flex flex-col items-center text-center"
+              >
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-3">
+                  <ItemIcon className="w-6 h-6" />
+                </div>
+                <div 
+                  dir="ltr"
+                  className="text-3xl font-black text-foreground font-mono mb-1 flex items-center justify-center gap-1"
+                  style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                >
+                  <span>{metric.value}</span>
+                  <span className="text-accent">{metric.suffix}</span>
+                </div>
+                <h3 className="text-base font-bold text-foreground mb-1">{metric.label}</h3>
+                <p className="text-xs text-muted-foreground">{metric.subtext}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    );
+  }
 
   const currentMetric = METRICS[activeStep];
   const Icon = currentMetric.icon;
 
-  // Release transition at 0.94 -> 1.00
-  const releaseProg = progress >= 0.94 ? Math.min(1, (progress - 0.94) / 0.06) : 0;
-  const stageOpacity = 1 - releaseProg;
-  const stageY = -18 * releaseProg;
-
   return (
     <section 
-      ref={containerRef}
       id="stats-story"
-      className="relative w-full bg-transparent mb-12 sm:mb-16"
+      className="relative w-full bg-transparent mb-0 md:mb-16"
       style={{
-        // Compact scroll corridor: 65svh stage + 80svh scroll distance (Zero dead space)
-        height: 'calc(65svh + 80svh)',
+        // Section root: position relative, height = (4 + 1) * 100svh = 5 * 100svh
+        height: 'calc(5 * 100svh)',
       }}
       dir="rtl"
     >
-      {/* Sticky Stage */}
+      {/* =========================================================================
+          Inside section root: EXACTLY ONE CHILD
+          Full viewport height, content vertically centered on desktop, balanced on mobile.
+          ========================================================================= */}
       <div 
-        ref={stageRef}
-        className="sticky top-[12svh] md:top-[16svh] min-h-[380px] max-h-[82svh] flex flex-col justify-center items-center px-4 sm:px-6 z-20 transition-transform duration-75 ease-out will-change-transform"
-        style={{
-          opacity: stageOpacity,
-          transform: `translateY(${stageY}px)`,
-        }}
+        ref={stickyRef}
+        className="sticky top-0 h-[100svh] w-full flex flex-col items-center justify-start pt-10 sm:justify-center sm:pt-0 overflow-hidden"
       >
-        <div className="w-full max-w-xl mx-auto flex flex-col items-center">
+        <div className="w-full max-w-xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center relative z-20">
+          
           {/* Eyebrow badge */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs sm:text-sm font-semibold mb-4 sm:mb-6">
             <TrendingUp className="w-3.5 h-3.5 text-accent" />
@@ -198,12 +217,20 @@ export default function TrustIndicators() {
               
               {/* Step indicator header */}
               <div className="w-full flex items-center justify-between mb-4 border-b border-border/60 pb-3">
-                <span className="text-xs font-mono font-bold text-accent px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/20">
-                  0{activeStep + 1} / 04
-                </span>
+                {/* 
+                  RTL BUG 1 FIX: Counter wrapped in dir="ltr" with <bdi dir="ltr"> and unicodeBidi: isolate
+                  Strictly renders "01 / 04", "02 / 04", "03 / 04", "04 / 04"
+                */}
+                <div 
+                  dir="ltr"
+                  className="font-mono text-xs font-bold text-accent px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/20 select-none shrink-0"
+                  style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                >
+                  <bdi dir="ltr">{`0${activeStep + 1} / 04`}</bdi>
+                </div>
 
                 {/* Step indicator pills */}
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5" dir="ltr">
                   {METRICS.map((_, idx) => (
                     <div 
                       key={`step-dot-${idx}`}
@@ -222,10 +249,17 @@ export default function TrustIndicators() {
                 <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
               </div>
 
-              {/* Large Rolling Number */}
-              <div className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-none mb-2 font-mono flex items-center justify-center">
+              {/* 
+                RTL BUG 2 FIX: Number and suffix wrapped in dir="ltr" with gap-1
+                Strictly renders as "500+", "120+", "15+", "98%" with suffix on the right
+              */}
+              <div 
+                dir="ltr"
+                className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-none mb-2 font-mono flex items-center justify-center gap-1 select-none"
+                style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+              >
                 <span>{displayNumber}</span>
-                <span className="text-accent text-3xl sm:text-4xl md:text-5xl ms-1">
+                <span className="text-accent text-3xl sm:text-4xl md:text-5xl">
                   {currentMetric.suffix}
                 </span>
               </div>
@@ -243,7 +277,11 @@ export default function TrustIndicators() {
               {/* Interactive Scroll hint */}
               <div className="mt-5 sm:mt-6 pt-3 border-t border-border/50 w-full flex items-center justify-center gap-2 text-[11px] sm:text-xs text-muted-foreground/80 font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                <span>مرر للأسفل لاستعراض الرقم التالي</span>
+                {activeStep === 3 ? (
+                  <span>اكتشف المزيد في الأقسام التالية ↓</span>
+                ) : (
+                  <span>مرر للأسفل لاستعراض الرقم التالي ↓</span>
+                )}
               </div>
             </div>
           </div>
