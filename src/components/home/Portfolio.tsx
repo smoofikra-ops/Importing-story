@@ -94,8 +94,8 @@ export default function Portfolio({ enterProgress }: PortfolioProps) {
         </div>
       </div>
 
-      {/* Infinite Marquee: 78vw cards on mobile with 16px gaps and centered horizontal padding */}
-      <div className="py-0 sm:py-2 px-[11vw] sm:px-0" dir="rtl">
+      {/* Infinite Marquee: 78vw cards on mobile with 16px gaps, fully visible with peeking neighbors */}
+      <div className="py-0 sm:py-2 w-full" dir="rtl">
         <InfiniteMarquee
           items={steps}
           direction="left"
