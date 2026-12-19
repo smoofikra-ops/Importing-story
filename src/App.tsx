@@ -1,6 +1,8 @@
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { lazy, Suspense, useEffect } from 'react';
 import { Plane } from 'lucide-react';
+import SiteFooter from './components/layout/SiteFooter';
+import PolicyPage from './pages/PolicyPage';
 import Home from './pages/Home';
 import { getContactPhone, useSettings } from './hooks/useSettings';
 import './i18n';
@@ -21,7 +23,7 @@ function Contact() {
       <h1 className="text-3xl font-black">تواصل مع نمو تاجر</h1>
       <p className="mt-3 leading-7">للاستفسار عن توريد منتج أو شراكة، اكتب لنا.</p>
       <div className="mt-4 flex flex-wrap gap-x-5">
-        <a className="inline-flex min-h-11 items-center font-bold underline" dir="ltr" href="mailto:smoofikra@gmail.com">smoofikra@gmail.com</a>
+        <a className="inline-flex min-h-11 items-center font-bold underline" dir="ltr" href="mailto:info@nomutajer.com">info@nomutajer.com</a>
         {phone && <a className="inline-flex min-h-11 items-center font-bold underline" dir="ltr" href={'tel:+' + phone}>{'+' + phone}</a>}
       </div>
     </section>
@@ -60,17 +62,12 @@ function Site() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/knowledge" element={<Knowledge />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/policies/:slug" element={<PolicyPage />} />
             <Route path="*" element={<section className="mx-auto max-w-6xl px-4 py-12"><h1 className="text-2xl font-black">الصفحة غير موجودة</h1><Link to="/" className="mt-4 inline-block underline">العودة للرئيسية</Link></section>} />
           </Routes>
         </Suspense>
       </main>
-      <footer className="border-t border-slate-200 bg-white">
-        <nav aria-label="روابط إضافية" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 px-4 py-3 text-sm text-slate-700 sm:px-6">
-          <Link to="/contact" className="inline-flex min-h-11 items-center font-bold">تواصل معنا</Link>
-          <Link to="/dashboard" className="inline-flex min-h-11 items-center">حساب التاجر</Link>
-          <Link to="/knowledge" className="inline-flex min-h-11 items-center">أكاديمية نمو تاجر</Link>
-        </nav>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
