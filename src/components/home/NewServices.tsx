@@ -24,7 +24,7 @@ const SERVICES: ServiceItem[] = [
     iconBg: 'bg-accent/10',
     iconColor: 'text-accent',
     ctaText: 'وفر لي منتج',
-    ctaHref: '#calculator',
+    ctaHref: '/request',
     ctaStyle: 'accent',
   },
   {
@@ -35,7 +35,7 @@ const SERVICES: ServiceItem[] = [
     iconBg: 'bg-secondary/40',
     iconColor: 'text-foreground',
     ctaText: 'اشحن منتجاتي',
-    ctaHref: '#calculator',
+    ctaHref: '/request',
     ctaStyle: 'outline',
   },
   {

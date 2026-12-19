@@ -1,68 +1,34 @@
-import React, { useState } from 'react';
-import Hero from '../components/home/NewHero';
-import Calculator from '../components/home/Calculator';
-import Services from '../components/home/NewServices';
-import WhyUs from '../components/home/WhyUs';
-import ShippingDuration from '../components/home/ShippingDuration';
-import PainPoints from '../components/home/PainPoints';
-import Portfolio from '../components/home/Portfolio';
-import TrustIndicators from '../components/home/TrustIndicators';
-import FAQ from '../components/home/FAQ';
-import Testimonials from '../components/home/Testimonials';
-import MapSection from '../components/home/MapSection';
-import Contact from '../components/home/NewContact';
-import PremiumDivider from '../components/PremiumDivider';
-import StorytellingBackground from '../components/storytelling/StorytellingBackground';
-import StoryProgressIndicator from '../components/storytelling/StoryProgressIndicator';
+import { ArrowUpRight, Boxes, PackageSearch, Plane, Truck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function Home() {
-  const [challengeExitProgress, setChallengeExitProgress] = useState<number>(0);
-
+  const { t } = useTranslation();
   return (
-    <div className="relative flex flex-col w-full bg-background overflow-x-clip selection:bg-accent/20">
-      {/* Visual Journey Progress Indicator */}
-      <StoryProgressIndicator />
-
-      {/* Programmatic Scroll Storytelling Background (Ambient layers, journey route, vehicles & nodes) */}
-      <StorytellingBackground />
-
-      {/* Content Stream - One Continuous Narrative Journey */}
-      <div className="relative z-10 w-full flex flex-col">
-        <Hero />
-        
-        <WhyUs />
-        <PremiumDivider />
-        
-        <Services />
-        <PremiumDivider />
-
-        <ShippingDuration />
-        <PremiumDivider />
-
-        <Calculator />
-        <PremiumDivider />
-
-        {/* Controlled Sticky Storytelling Chapter: No empty corridors */}
-        <PainPoints onExitProgress={setChallengeExitProgress} />
-
-        {/* Portfolio follows naturally with seamless crossfade handover */}
-        <Portfolio enterProgress={challengeExitProgress} />
-        
-        <TrustIndicators />
-        
-        <Testimonials />
-        <div className="hidden md:block">
-          <PremiumDivider />
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="grid items-center gap-8 py-9 sm:py-16 lg:grid-cols-[1.25fr_.75fr] lg:py-20">
+        <div>
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-sm font-bold text-amber-950"><Plane size={16} aria-hidden="true" /> من الصين إلى السعودية</p>
+          <h1 className="max-w-3xl text-[2rem] font-black leading-tight text-slate-950 sm:text-5xl lg:text-[3.5rem]">
+            {t('hero.title1')} <span className="block text-[#946321]">{t('hero.title2')}</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">{t('hero.subtitle')}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link to="/request" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-slate-950 px-5 font-bold text-white hover:bg-slate-800">ابدأ طلبك <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link to="/services" className="inline-flex min-h-12 items-center rounded-xl border border-slate-300 px-5 font-bold text-slate-900 hover:bg-slate-50">شوف الخدمات</Link>
+          </div>
         </div>
-
-        <FAQ />
-        <PremiumDivider />
-        
-        <MapSection />
-        <PremiumDivider />
-        
-        <Contact />
-      </div>
+        <aside className="rounded-3xl bg-[#17252a] p-5 text-white sm:p-7" aria-label="من طلب المنتج إلى التسليم">
+          <p className="mb-3 text-sm font-bold text-amber-200">شريكك في النمو</p>
+          <h2 className="text-2xl font-black">من أول منتج إلى توسّع تجارتك</h2>
+          <p className="mt-2 leading-7 text-slate-200">سواء تبدأ الآن أو تدير متجرًا قائمًا، نساعدك توفّر منتجات من مجالات مختلفة وتوصلها للسعودية.</p>
+          <ol className="mt-5 grid gap-2 text-sm font-bold">
+            <li className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2"><PackageSearch size={18} aria-hidden="true" /> تحدد المنتج</li>
+            <li className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2"><Boxes size={18} aria-hidden="true" /> نبحث عن المورد ونرتب التوريد</li>
+            <li className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2"><Truck size={18} aria-hidden="true" /> نشحن الطلب ونوصله لك</li>
+          </ol>
+        </aside>
+      </section>
     </div>
   );
 }

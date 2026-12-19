@@ -18,6 +18,11 @@ const DEFAULT_SETTINGS: AppSettings = {
   disclaimer: 'هذه الحاسبة تعطي تكلفة تقريبية فقط، وسيتم تأكيد السعر النهائي بعد مراجعة فريقنا.'
 };
 
+export function getContactPhone(value: unknown): string | null {
+  const digits = typeof value === 'string' ? value.replace(/\D/g, '') : '';
+  return /^[1-9]\d{7,14}$/.test(digits) && digits !== '966500000000' ? digits : null;
+}
+
 export function useSettings() {
   const [settings, setSettings] = useState<AppSettings>(() => {
     const saved = localStorage.getItem('app_settings');

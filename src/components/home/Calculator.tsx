@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useSettings } from '../../hooks/useSettings';
+import { getContactPhone, useSettings } from '../../hooks/useSettings';
 import { 
   Smartphone, Shirt, Home, Utensils, Factory, Wrench, 
   Package, Droplets, Sparkles, Watch, Gamepad2, Box,
@@ -103,7 +103,7 @@ export default function Calculator() {
   const MAX_AIR_CARGO_WEIGHT = 300;
   const exceedsWeightLimit = chargeableWeight > MAX_AIR_CARGO_WEIGHT;
 
-  const getWhatsAppLink = () => {
+  const getRequestLink = () => {
     let text = '';
     
     if (formData.path === 'ready') {
@@ -152,7 +152,10 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
     }
 
     const encodedText = encodeURIComponent(text);
-    const phone = settings.whatsappNumber?.replace(/\D/g, '') || '966500000000';
+    const phone = getContactPhone(settings.whatsappNumber);
+    if (!phone) {
+      return `mailto:smoofikra@gmail.com?subject=${encodeURIComponent("طلب عرض سعر | نمو تاجر")}&body=${encodedText}`;
+    }
     return `https://wa.me/${phone}?text=${encodedText}`;
   };
 
@@ -285,12 +288,12 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
                       تعديل البيانات
                     </button>
                     <a
-                      href={getWhatsAppLink()}
+                      href={getRequestLink()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 px-4 py-3 sm:px-6 sm:py-3.5 rounded-xl bg-accent text-white font-bold text-sm sm:text-base text-center shadow-md hover:shadow-lg transition-all order-1 sm:order-2"
                     >
-                      أرسل الطلب للحصول على عرض السعر
+                      افتح رسالة طلب عرض السعر
                     </a>
                   </div>
                 </motion.div>
