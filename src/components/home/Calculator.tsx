@@ -154,7 +154,7 @@ ${formData.link ? `- الرابط: ${formData.link}` : ''}
     const encodedText = encodeURIComponent(text);
     const phone = getContactPhone(settings.whatsappNumber);
     if (!phone) {
-      return `mailto:smoofikra@gmail.com?subject=${encodeURIComponent("طلب عرض سعر | نمو تاجر")}&body=${encodedText}`;
+      return `mailto:info@nomutajer.com?subject=${encodeURIComponent("طلب عرض سعر | نمو تاجر")}&body=${encodedText}`;
     }
     return `https://wa.me/${phone}?text=${encodedText}`;
   };
