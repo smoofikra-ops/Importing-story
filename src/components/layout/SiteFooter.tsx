@@ -48,7 +48,7 @@ export default function SiteFooter() {
           <div className="flex items-start gap-3">{phone ? <Truck size={19} className="mt-1 shrink-0 text-[#d9af68]" /> : <ShieldCheck size={19} className="mt-1 shrink-0 text-[#d9af68]" />}<div className="text-right"><p className="text-xs font-bold text-slate-400">{phone ? 'التواصل' : 'استفسارات وشراكات'}</p>{phone ? <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-white hover:underline">تواصل عبر واتساب</a> : <Link to="/contact" className="mt-1 block text-sm text-white hover:underline">تواصل معنا عبر البريد</Link>}</div></div>
         </div>
         <div className="flex flex-col items-start justify-between gap-3 pt-4 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} نمو تاجر. جميع الحقوق محفوظة.</p>
+          <p>© {new Date().getFullYear()} شركة صفقات كوم للتسويق. جميع الحقوق محفوظة.</p>
           <div className="flex items-center gap-2"><BookOpen size={14} /><span>معلومات الأسعار والخدمات تخضع لتفاصيل عرض السعر المعتمد.</span></div>
           <p>صُنع بـ <span className="text-[#d9af68]" aria-label="حب">♥</span> بواسطة <a href="https://nmolabs.com" target="_blank" rel="noopener noreferrer" className="font-bold text-white hover:underline">NmoLabs</a></p>
         </div>
