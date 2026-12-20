@@ -30,7 +30,7 @@ export default function Calculator() {
   
   const [formData, setFormData] = useState({
     // Common
-    path: 'ready', // 'ready' or 'source'
+    path: new URLSearchParams(window.location.search).get('path') === 'source' ? 'source' : 'ready', // selected service
     name: '',
     phone: '',
     email: '',
