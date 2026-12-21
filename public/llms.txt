@@ -1,0 +1,7 @@
+# نمو تاجر (Nomu Tajer)
+منصة لتوفير المنتجات للتجار في السعودية من موردين محليين ودوليين، ولشحن المنتجات الجاهزة. تشغلها شركة صفقات كوم للتسويق، الرياض.
+- الخدمات: https://www.nomutajer.com/services
+- طلب توفير منتج: https://www.nomutajer.com/request?path=source
+- شحن منتجات جاهزة: https://www.nomutajer.com/request?path=ready
+- التواصل: info@nomutajer.com
+ملاحظة: الأسعار والمدد تحدد في عرض السعر المعتمد.

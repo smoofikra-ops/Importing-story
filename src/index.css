@@ -1,7 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* unused legacy components are not scanned */
+@source not "./components/home/{Hero,NewHero,NewContact,NewFAQ,NewServices,PainPoints,Portfolio,ShippingCalculator,TrustIndicators,WhyUs,Testimonials,Timeline,Gallery,Locations,MapSection,DeliverySection,ShippingDuration,ShippingMethods,Services,Contact,FAQ}.tsx";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -65,14 +69,6 @@
     @apply font-sans;
   }
 
-  /* Hide scrollbar */
-  ::-webkit-scrollbar {
-    display: none;
-  }
-  body {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
 }
 
 .glow-effect {
@@ -228,3 +224,65 @@ html[dir="rtl"] .animate-marquee-slow {
   }
 }
 
+
+/* ===== Nomu Tajer V3.1 design system ===== */
+:root{
+  --ink:#0f2c25; --ink-2:#163a31; --green:#1f5243; --sand:#d8b77a; --sand-ink:#7d5a22;
+  --paper:#f6f4ec; --line:#d9ddd0; --muted:#4f5f57;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+html[dir="rtl"] body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--paper);color:var(--ink)}
+.wrap{width:100%;max-width:72rem;margin-inline:auto;padding-inline:1.25rem}
+@media(min-width:640px){.wrap{padding-inline:2rem}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3rem;padding:.6rem 1.25rem;border-radius:6px;font-weight:700;border:1px solid transparent;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--ink)}
+.btn-sand{background:var(--sand);color:var(--ink)}.btn-sand:hover{background:#e6cb97}
+.btn-line{border-color:var(--green);color:var(--green)}.btn-line:hover{background:#e9ece2}
+.btn-ghost{border-color:rgb(255 255 255/.35);color:#fff}.btn-ghost:hover{background:rgb(255 255 255/.09)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b98a3a;outline-offset:2px}
+.field{display:block;width:100%;min-height:3rem;border:1px solid #bcc4b6;border-radius:6px;background:#fff;padding:.6rem .8rem;font-size:1rem;color:var(--ink)}
+.field[aria-invalid="true"]{border-color:#b3261e;background:#fff8f7}
+.page-title{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:700;line-height:1.35}
+.lead{color:var(--muted);line-height:1.9;max-width:40rem}
+
+#progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--sand);transform-origin:right;transform:scaleX(0);z-index:60;pointer-events:none}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero h1{font-size:clamp(1.7rem,7.3vw,2.6rem);line-height:1.35;font-weight:700}
+@media(min-width:1024px){.hero h1{font-size:clamp(2.2rem,3.4vw,2.75rem)}}
+.hero h1 span{display:block;overflow:hidden;padding-block:.04em}
+.hero h1 span>i{display:block;font-style:normal;animation:rise .8s var(--ease) both}
+.hero h1 span:nth-child(2)>i{color:var(--sand);animation-delay:.12s}
+@keyframes rise{from{transform:translateY(35%)}to{transform:none}}
+.stage{position:relative;aspect-ratio:600/500;background:var(--ink-2);border:1px solid rgb(255 255 255/.12);border-radius:8px;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s,clip-path .9s var(--ease);clip-path:inset(0 0 0 100%)}
+.scene.on{opacity:1;visibility:visible;clip-path:inset(0 0 0 0)}
+.scene.on .up{animation:up .7s var(--ease) both;animation-delay:var(--d,0s)}
+.scene.on .draw{stroke-dasharray:1;animation:draw 1.4s var(--ease) both;animation-delay:var(--d,0s)}
+.scene.on .drive{animation:drive 2.4s var(--ease) both}
+.scene.on .scan{animation:scan 2.2s ease-in-out .4s 2 alternate both}
+.scene.on .lens{animation:lens 2.6s var(--ease) .5s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drive{from{transform:translateX(150px)}}
+@keyframes scan{from{transform:translateY(-34px)}to{transform:translateY(42px)}}
+@keyframes lens{from{transform:translate(90px,50px)}}
+.tab{min-height:3rem;text-align:right;font-size:.9rem;color:#b9ccc4}
+.tab[aria-current="step"]{color:#fff;font-weight:700}
+.tab .bar{display:block;height:3px;margin-bottom:.5rem;background:rgb(255 255 255/.18);overflow:hidden}
+.tab .bar b{display:block;height:100%;background:var(--sand);transform-origin:right;transform:scaleX(0)}
+.tab[aria-current="step"] .bar b{animation:fill 6s linear forwards}
+.paused .tab .bar b{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+
+.reveal{transform:translateY(16px);transition:transform .6s var(--ease)}
+.reveal.in{transform:none}
+.page-enter{animation:up .35s var(--ease) both}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{transform:none}
+  .tab[aria-current="step"] .bar b{transform:scaleX(1)}
+}

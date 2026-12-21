@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import '../i18n';
 import { Settings, Save, TrendingUp, PackageSearch, MessageSquare, Type } from 'lucide-react';
 import { Input } from '../components/ui/input';
 import { Button } from '../components/ui/button';
@@ -23,7 +24,7 @@ export default function Admin() {
   };
 
   return (
-    <div className="pt-32 pb-20 min-h-screen">
+    <div className="py-10">
       <div className="container mx-auto px-4 md:px-6 max-w-5xl">
         <div className="flex items-center gap-4 mb-12">
           <div className="w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center border border-border">
@@ -34,6 +35,7 @@ export default function Admin() {
             <p className="text-muted-foreground">{isAr ? 'إدارة إعدادات الموقع والتسعير' : 'Manage website settings and pricing'}</p>
           </div>
         </div>
+        <p role="note" className="mb-6 rounded-md border border-amber-300 bg-amber-50 p-4 leading-8 text-amber-950">تنبيه: هذه الإعدادات تُحفظ في هذا المتصفح فقط، ولا تغيّر الموقع عند العملاء.</p>
 
         <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2 space-y-8">

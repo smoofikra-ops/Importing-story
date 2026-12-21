@@ -44,15 +44,14 @@ async function startServer() {
         return res.status(404).json({ error: "No data found in sheet" });
       }
 
-      // Find the row that matches the tracking number or phone number
-      const row = rows.find(r => r[0] === trackingNumber || r[3] === trackingNumber);
+      // Match by tracking number only, and never return the customer's phone number.
+      const row = rows.find(r => r[0] === trackingNumber);
       
       if (row) {
         res.json({ 
           trackingNumber: row[0], 
           status: row[1],
           date: row[2],
-          phone: row[3],
           statusId: row[4]
         });
       } else {

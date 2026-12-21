@@ -1,71 +1,26 @@
-import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { BookOpen, ShieldCheck, Calculator, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+const articles = [
+  ['كيف أختار مورّدًا مناسبًا؟', ['اطلب ما يثبت نشاط المورد وخبرته في نفس المنتج.', 'اطلب عينة قبل الكمية الكبيرة.', 'اكتب المواصفات والتغليف والمدة وطريقة الدفع في اتفاق واضح.']],
+  ['كيف أقلل خطر الاحتيال؟', ['احذر السعر الأقل بكثير من السوق.', 'تأكد أن اسم الحساب البنكي يطابق اسم المورد.', 'لا تدفع المبلغ كاملًا قبل التحقق من البضاعة.']],
+  ['ما الفرق بين الوزن الفعلي والحجمي؟', ['الفعلي هو قراءة الميزان.', 'الحجمي: الطول × العرض × الارتفاع (سم) ÷ 6000 في حاسبتنا، وقد يختلف المقسوم حسب الناقل.', 'يُحتسب الشحن على الأعلى منهما.']],
+  ['وش يدخل في تكلفة الاستيراد؟', ['سعر المنتج والتغليف.', 'الشحن والتأمين إن وجد.', 'الرسوم الجمركية والضرائب ومتطلبات المطابقة.', 'التوصيل الداخلي والمناولة.']],
+] as const;
+
 export default function Knowledge() {
-  const { i18n } = useTranslation();
-  const isAr = i18n.language === 'ar';
-
-  const articles = [
-    {
-      title: isAr ? 'كيف أختار مصنعًا في الصين؟' : 'How to choose a factory in China?',
-      desc: isAr ? 'خطوات عملية للتأكد من موثوقية المصنع وقدرته على الإنتاج بالجودة المطلوبة.' : 'Practical steps to ensure factory reliability and production capabilities.',
-      icon: BookOpen,
-      color: 'text-accent'
-    },
-    {
-      title: isAr ? 'كيف أتجنب الاحتيال؟' : 'How to avoid fraud?',
-      desc: isAr ? 'أهم العلامات الحمراء التي يجب الانتباه لها عند التعامل مع مورد جديد.' : 'Top red flags to watch out for when dealing with a new supplier.',
-      icon: ShieldCheck,
-      color: 'text-destructive'
-    },
-    {
-      title: isAr ? 'ما الفرق بين الوزن الفعلي والحجمي؟' : 'Actual vs Volumetric Weight?',
-      desc: isAr ? 'شرح مبسط لكيفية حساب شركات الطيران لتكلفة الشحن بناءً على أبعاد الشحنة.' : 'Simple explanation of how airlines calculate shipping costs based on dimensions.',
-      icon: Calculator,
-      color: 'text-gold'
-    },
-    {
-      title: isAr ? 'كيف أحسب تكلفة الاستيراد؟' : 'How to calculate import costs?',
-      desc: isAr ? 'دليل شامل يشمل سعر المنتج، الشحن، الجمارك، والضرائب.' : 'Comprehensive guide including product price, shipping, customs, and taxes.',
-      icon: HelpCircle,
-      color: 'text-success'
-    }
-  ];
-
   return (
-    <div className="pt-32 pb-20 min-h-screen">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold mb-4">{isAr ? 'مركز المعرفة للمستوردين' : 'Knowledge Center for Importers'}</h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            {isAr ? 'مقالات ودروس مجانية لمساعدتك في رحلة الاستيراد من الصين بأمان واحترافية.' : 'Free articles and lessons to help you on your import journey from China safely and professionally.'}
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {articles.map((article, idx) => (
-            <motion.div 
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
-              className="glass-card p-8 rounded-3xl group hover:border-border transition-all cursor-pointer"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center mb-6 border border-border group-hover:scale-110 transition-transform">
-                <article.icon className={`w-7 h-7 ${article.color}`} />
-              </div>
-              <h3 className="text-2xl font-bold mb-3 group-hover:text-accent transition-colors">{article.title}</h3>
-              <p className="text-muted-foreground leading-relaxed mb-6">{article.desc}</p>
-              <div className="text-sm font-bold text-accent flex items-center gap-2">
-                {isAr ? 'اقرأ المزيد' : 'Read More'} 
-                <span className="rtl:rotate-180 inline-block">→</span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    <div className="wrap !max-w-3xl py-8 sm:py-12">
+      <h1 className="page-title">أكاديمية نمو تاجر</h1>
+      <p className="lead mt-2">إرشادات عامة قصيرة قبل أول طلب.</p>
+      <div className="mt-6 border-t border-[var(--line)]">
+        {articles.map(([q, points]) => (
+          <details key={q} className="border-b border-[var(--line)]">
+            <summary className="flex min-h-16 cursor-pointer items-center text-lg font-bold">{q}</summary>
+            <ul className="lead list-disc pb-5 pr-5">{points.map(p => <li key={p}>{p}</li>)}</ul>
+          </details>
+        ))}
       </div>
+      <Link to="/request" className="btn btn-primary mt-8">ابدأ طلبك</Link>
     </div>
   );
 }

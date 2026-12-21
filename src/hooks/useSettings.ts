@@ -25,7 +25,7 @@ export function getContactPhone(value: unknown): string | null {
 
 export function useSettings() {
   const [settings, setSettings] = useState<AppSettings>(() => {
-    const saved = localStorage.getItem('app_settings');
+    const saved = typeof window === 'undefined' ? null : localStorage.getItem('app_settings');
     if (saved) {
       try {
         return { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };

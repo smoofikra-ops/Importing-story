@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileText } from 'lucide-react';
 
 type Section = { heading: string; text: string };
 type Policy = { title: string; intro: string; sections: Section[] };
@@ -81,33 +81,33 @@ export default function PolicyPage() {
   const policy = slug ? policies[slug] : undefined;
   if (!policy) return (
     <section className="mx-auto max-w-4xl px-4 py-14 text-right" dir="rtl">
-      <h1 className="text-3xl font-black">هذه السياسة غير موجودة</h1>
+      <h1 className="text-3xl font-bold">هذه السياسة غير موجودة</h1>
       <Link to="/" className="mt-5 inline-flex items-center gap-2 underline"><ArrowRight size={17} /> العودة للرئيسية</Link>
     </section>
   );
   return (
-    <article dir="rtl" className="mx-auto max-w-5xl px-4 py-10 text-right sm:px-6 sm:py-16">
+    <article dir="rtl" className="mx-auto max-w-5xl px-4 py-8 text-right sm:px-6 sm:py-12">
       <Link to="/" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-teal-800 hover:underline"><ArrowRight size={16} /> الرئيسية</Link>
-      <header className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800"><ShieldCheck size={15} /> معلومات وشروط الخدمة</div>
-        <h1 className="text-3xl font-black leading-tight text-slate-950 sm:text-4xl">{policy.title}</h1>
-        <p className="mt-4 max-w-3xl text-base leading-8 text-slate-700">{policy.intro}</p>
+      <header className="mt-6 border-b border-[var(--line)] pb-8">
+        <p className="mb-2 text-sm font-bold text-[var(--sand-ink)]">معلومات وشروط الخدمة (مسودة أولية)</p>
+        <h1 className="page-title">{policy.title}</h1>
+        <p className="lead mt-3">{policy.intro}</p>
       </header>
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_220px]">
         <div className="space-y-4">
           {policy.sections.map((section,i) => (
-            <section key={section.heading} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
-              <div className="flex items-center gap-3"><span dir="ltr" className="text-sm font-black text-teal-700">{String(i+1).padStart(2,'0')}</span><h2 className="text-lg font-black text-slate-900">{section.heading}</h2></div>
+            <section key={section.heading} className="border-b border-[var(--line)] py-5">
+              <div className="flex items-center gap-3"><span dir="ltr" className="text-sm font-bold text-teal-700">{String(i+1).padStart(2,'0')}</span><h2 className="text-lg font-bold text-slate-900">{section.heading}</h2></div>
               <p className="mt-3 text-sm leading-8 text-slate-700 sm:text-base">{section.text}</p>
             </section>
           ))}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-8 text-amber-950">{common} هذه صفحة معلومات عامة أولية، وتحتاج مراجعة واعتمادًا قانونيًا وتشغيليًا قبل اعتبارها سياسة تعاقدية نهائية.</div>
-          <div className="rounded-2xl bg-[#17252a] p-6 text-white"><h2 className="text-lg font-black">عندك استفسار؟</h2><p className="mt-2 text-sm leading-7 text-slate-200">راسلنا لتوضيح تفاصيل طلبك أو شروط الخدمة المناسبة له.</p><a href="mailto:info@nomutajer.com" dir="ltr" className="mt-3 inline-flex min-h-10 items-center gap-2 font-bold text-[#f2c981] hover:underline"><FileText size={16} /> info@nomutajer.com</a></div>
+          <div className="rounded-md border border-amber-200 bg-amber-50 p-5 text-sm leading-8 text-amber-950">{common} هذه صفحة معلومات عامة أولية، وتحتاج مراجعة واعتمادًا قانونيًا وتشغيليًا قبل اعتبارها سياسة تعاقدية نهائية.</div>
+          <div className="rounded-md bg-[var(--ink)] p-6 text-white"><h2 className="text-lg font-bold">عندك استفسار؟</h2><p className="mt-2 text-sm leading-7 text-slate-200">راسلنا لتوضيح تفاصيل طلبك أو شروط الخدمة المناسبة له.</p><a href="mailto:info@nomutajer.com" dir="ltr" className="mt-3 inline-flex min-h-10 items-center gap-2 font-bold text-[#f2c981] hover:underline"><FileText size={16} /> info@nomutajer.com</a></div>
         </div>
-        <aside className="self-start rounded-2xl border border-slate-200 bg-white p-5 lg:sticky lg:top-6">
-          <h2 className="mb-3 text-sm font-black text-slate-950">بقية السياسات</h2>
+        <aside className="self-start rounded-md border border-[var(--line)] bg-white p-5 lg:sticky lg:top-24">
+          <h2 className="mb-3 text-sm font-bold text-slate-950">بقية السياسات</h2>
           <nav aria-label="السياسات الأخرى" className="grid gap-1">
-            {allLinks.map(([id, title]) => <Link key={id} to={`/policies/${id}`} aria-current={slug===id?'page':undefined} className={`rounded-lg px-3 py-2 text-sm leading-6 transition ${slug===id?'bg-teal-50 font-black text-teal-900':'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}>{title}</Link>)}
+            {allLinks.map(([id, title]) => <Link key={id} to={`/policies/${id}`} aria-current={slug===id?'page':undefined} className={`rounded-lg px-3 py-2 text-sm leading-6 transition ${slug===id?'bg-teal-50 font-bold text-teal-900':'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}>{title}</Link>)}
           </nav>
         </aside>
       </div>
